@@ -3,7 +3,7 @@ title: "くも膜下出血（aSAH）後の脳血管攣縮・遅発性脳虚血�
 titleEn: "Cerebral Vasospasm and Delayed Cerebral Ischemia After Aneurysmal Subarachnoid Hemorrhage: Acute Management and Early Rehabilitation"
 summary: "動脈瘤性くも膜下出血（aSAH）後の脳血管攣縮・遅発性脳虚血（DCI）について、発症タイムコース・重症度評価・鑑別診断、多因子病態と脳心肺連関、TCD/CTP/cEEGモニタリング、国内外ガイドライン・薬物療法（ニモジピン・ファスジル・オザグレル・クラゾセンタン）と全身・ドレーン管理、および条件付き段階的早期離床のエビデンス・安全基準・OTへの示唆を一次文献43件に基づき体系的に整理。"
 categories:
-  - "脳神経・脳腫瘍"
+  - "脳神経"
   - "ICU・集中治療"
 tags:
   - "疫学・病態"

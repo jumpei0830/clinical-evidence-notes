@@ -3,7 +3,7 @@ title: "脳腫瘍開頭摘出術後の脳浮腫・神経症状変化とリハビ
 titleEn: "Postoperative Cerebral Edema, Neurological Deficit Trajectories, and Rehabilitation After Brain Tumor Craniotomy: Clinical Evidence and Comparison With Stroke"
 summary: "成人脳腫瘍の開頭摘出術後（急性期〜亜急性期）における脳浮腫と神経症状変化、術後CT/MRI読影、ステロイド・浸透圧療法・抗てんかん薬による管理と副作用、リハビリテーション（運動・ADL・高次脳機能）のエビデンス、および脳卒中との比較を一次文献49件に基づき整理。"
 categories:
-  - "脳神経・脳腫瘍"
+  - "脳神経"
   - "認知機能"
 tags:
   - "疫学・病態"
