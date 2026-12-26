@@ -1593,6 +1593,88 @@ a:hover {
   font-size: 0.92rem;
 }
 
+/* Anatomical & Network Schematic Figures */
+.prose .diagram-figure {
+  margin: 1.4rem 0 1.8rem;
+  padding: 18px 20px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.prose .diagram-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prose .diagram-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.prose .diagram-caption {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Abbreviation & Brain Region Quick-Reference Glossary */
+.prose .glossary-details {
+  margin: 1.1rem 0 1.6rem;
+  background: var(--bg-page);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.prose .glossary-details > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.prose .glossary-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose .glossary-details > summary::after {
+  content: "▼ 開く";
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.prose .glossary-details[open] > summary::after {
+  content: "▲ 閉じる";
+}
+
+.prose .glossary-body {
+  padding: 12px 16px 14px;
+}
+
+.prose .glossary-body table {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
 /* ==========================================================================
    Vancouver References Section
    ========================================================================== */

@@ -323,6 +323,32 @@ references:
 </ul>
 </div>
 
+<details class="glossary-details">
+  <summary>本記事の主要略語・脳領域・白質路の早見表（クリックで開閉）</summary>
+  <div class="glossary-body">
+
+| 分類 | 略語 | 正式名称（日本語訳） | 臨床・ネットワーク上の役割（ひとこと） |
+|---|---|---|---|
+| **ネットワーク** | **DAN** | Dorsal Attention Network（背側注意ネットワーク） | 両側性。目標指向型（top-down）の空間注意・視線探索を制御（IPS/SPL–FEF）。 |
+| **ネットワーク** | **VAN** | Ventral Attention Network（腹側注意ネットワーク） | **右半球優位**。顕著刺激の検出・注意の再定位（サーキットブレーカー）・覚醒維持（TPJ–IFG）。 |
+| **ネットワーク** | **IHFC** | Interhemispheric Functional Connectivity（半球間機能結合） | 左右の相同領域（特に左右 IPS）間の同期性。低下が USN 重症度と強く相関し、正常化が回復と並行。 |
+| **ネットワーク** | **DMN / FPN** | Default Mode / Frontoparietal Network | 通常は DAN と抗相関（分離）を保つが、USN ではこの機能分離が崩れる。 |
+| **白質線維束** | **SLF II** | Superior Longitudinal Fasciculus II（上縦束第2枝） | 頭頂後部（IPS/AG）と背外側前頭（FEF/MFG）を結ぶ。**DAN–VAN を橋渡しし、左無視の最強白質予測因子**。 |
+| **白質線維束** | **SLF III** | Superior Longitudinal Fasciculus III（上縦束第3枝） | TPJ/SMG と下前頭回（IFG）を結ぶ **VAN の中核白質路**。 |
+| **白質線維束** | **IFOF / ILF** | Inferior Fronto-Occipital / Longitudinal Fasciculus（下前頭後頭束・下縦束） | 後頭・側頭後方と前頭・側頭を結ぶ腹側連絡路。物体中心性無視や重症例で離断されやすい。 |
+| **白質線維束** | **Splenium / Forceps major** | 脳梁膨大部・大鉗子 | 左右の後頭葉・上頭頂小葉を結ぶ半球間線維。**離断は慢性化を予測し、頭頂間線維の温存は cTBS 反応性を規定**。 |
+| **皮質ノード** | **IPS / SPL / IPL / PPC** | 頭頂間溝 / 上・下頭頂小葉 / 後部頭頂皮質 | IPS/SPL は DAN 中核、IPL（SMG・AG を含む）は知覚・身体空間・物体処理に関与。 |
+| **皮質ノード** | **TPJ / SMG / AG** | 側頭頭頂接合部 / 縁上回 / 角回 | TPJ は VAN 中核。SMG は自己中心性・身体空間、**AG（角回）は慢性物体中心性無視**と関連。 |
+| **皮質ノード** | **FEF / DLPFC / IFG** | 前頭眼野 / 背外側前頭前野 / 下前頭回 | FEF は視線・DAN、DLPFC は探索・運動企図（Aiming）、IFG は VAN 腹側前頭ノード。 |
+| **皮質ノード** | **STG / MTG / STS** | 上・中側頭回 / 上側頭溝 | STG は自己中心性・遠位空間、後部 STS/MTG は物体中心性無視の重要ノード。 |
+| **電気生理** | **ERD / ERS** | Event-Related Desynchronization / Synchronization（事象関連脱同期・同期） | 左定位時の右頭頂後頭 α-ERD 消失＝受容準備不全、右定位時の α-ERS 増強＝左視野の過剰抑制。 |
+| **電気生理** | **AEC / DAR / pdBSIα** | 振幅包絡相関 / Delta-Alpha 比 / 対称性指標 | EEG による機能結合（AEC）・徐波化（DAR）・左右非対称性（pdBSIα）の定量指標。 |
+| **評価・介入** | **BIT / CBS / KF-NAP / CoC** | 行動性無視検査 / Catherine Bergego Scale / 抹消中心 | BIT は机上標準、CBS（KF-NAP）は ADL 観察＋病態失認、CoC は抹消偏位の連続重症度（-1〜+1）。 |
+| **評価・介入** | **PA / VST / NIBS / cTBS** | プリズム適応 / 視覚探索訓練 / 非侵襲的脳刺激 / 持続的シータバースト刺激 | ボトムアップ再較正（PA）、トップダウン探索（VST）、健側 PPC 抑制・病側促進（rTMS/cTBS/tDCS）。 |
+
+  </div>
+</details>
+
 ## 2. 疫学・臨床的背景と従来評価の限界
 
 ### 2.1 頻度・自然経過・機能予後
@@ -379,6 +405,137 @@ Corbetta と Shulman による**二重注意ネットワークモデル**は、�
   </div>
 </div>
 
+<figure class="diagram-figure" aria-label="図1：右大脳半球における注意ネットワーク（DAN・VAN）と主要白質路（SLF II・SLF III・IFOF）の解剖学的シェーマ">
+  <figcaption class="diagram-title">図1. 右大脳半球の注意ネットワーク（DAN・VAN）と主要白質路（SLF II / III・IFOF）の位置関係</figcaption>
+  <svg viewBox="0 0 840 450" role="img" aria-labelledby="fig1-svg-title">
+    <title id="fig1-svg-title">右大脳半球の外側面シェーマ。背側注意ネットワーク（IPS/SPL・FEF）、腹側注意ネットワーク（TPJ・IFG/VFC）、サブタイプ関連領野（DLPFC・AG/後部STS）、および主要白質路（SLF II・SLF III・IFOF）の走行を示す。</title>
+    <defs>
+      <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <!-- Background canvas -->
+    <rect x="0" y="0" width="840" height="450" rx="10" fill="#fbfdfb"/>
+    <!-- Orientation header -->
+    <text x="178" y="26" font-size="12" font-weight="600" fill="#64748b">← 後方（後頭葉）</text>
+    <text x="420" y="26" font-size="12.5" font-weight="700" fill="#1b4d3e" text-anchor="middle">右大脳半球・外側面（Right Hemisphere Lateral View）</text>
+    <text x="662" y="26" font-size="12" font-weight="600" fill="#64748b" text-anchor="end">前方（前頭葉）→</text>
+    <!-- Right hemisphere lateral silhouette (frontal on right, occipital on left) -->
+    <path d="M 652 194 C 656 142, 622 92, 554 70 C 488 49, 405 50, 332 66 C 256 83, 198 128, 178 182 C 167 212, 178 248, 212 262 C 246 276, 296 276, 344 292 C 394 308, 454 306, 486 286 C 502 276, 508 256, 514 246 C 548 252, 600 254, 632 238 C 648 230, 650 212, 652 194 Z" fill="#f2f6f4" stroke="#8da299" stroke-width="2.2"/>
+    <!-- Subtle major sulci (Central sulcus & Sylvian fissure) -->
+    <path d="M 424 58 Q 442 120 458 180" fill="none" stroke="#cbd5d0" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M 510 242 Q 445 210 356 196" fill="none" stroke="#cbd5d0" stroke-width="2"/>
+    <!-- Subtle lobe labels -->
+    <text x="206" y="246" font-size="11" fill="#8a9a93" font-weight="600">後頭葉</text>
+    <text x="366" y="286" font-size="11" fill="#8a9a93" font-weight="600">側頭葉</text>
+    <text x="372" y="88" font-size="11" fill="#8a9a93" font-weight="600">頭頂葉</text>
+    <text x="606" y="114" font-size="11" fill="#8a9a93" font-weight="600">前頭葉</text>
+    <!-- White matter tracts -->
+    <path d="M 342 108 Q 416 74 490 108" fill="none" stroke="#1b4d3e" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.8"/>
+    <path d="M 288 168 Q 408 118 538 134" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 288 168 Q 408 118 538 134" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 378 196 Q 452 178 518 206" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 378 196 Q 452 178 518 206" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 224 222 Q 388 262 544 226" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 224 222 Q 388 262 544 226" fill="none" stroke="#4f6cb0" stroke-width="4" stroke-linecap="round"/>
+    <!-- Tract Pill Badges -->
+    <g>
+      <rect x="389" y="122" width="54" height="22" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+      <text x="416" y="137" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">SLF II</text>
+    </g>
+    <g>
+      <rect x="421" y="172" width="58" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="450" y="187" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">SLF III</text>
+    </g>
+    <g>
+      <rect x="380" y="238" width="52" height="22" rx="11" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.6"/>
+      <text x="406" y="253" font-size="11.5" font-weight="700" fill="#314b85" text-anchor="middle">IFOF</text>
+    </g>
+    <!-- Cortical Nodes -->
+    <g>
+      <rect x="266" y="96" width="84" height="36" rx="18" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="2"/>
+      <text x="308" y="112" font-size="11.5" font-weight="700" fill="#1b4d3e" text-anchor="middle">IPS / SPL</text>
+      <text x="308" y="125" font-size="9.5" fill="#2d6a56" text-anchor="middle">DAN 後方ハブ</text>
+    </g>
+    <g>
+      <rect x="486" y="94" width="76" height="36" rx="18" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="2"/>
+      <text x="524" y="110" font-size="11.5" font-weight="700" fill="#1b4d3e" text-anchor="middle">FEF</text>
+      <text x="524" y="123" font-size="9.5" fill="#2d6a56" text-anchor="middle">DAN 前方</text>
+    </g>
+    <g>
+      <rect x="550" y="140" width="72" height="32" rx="16" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+      <text x="586" y="155" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">DLPFC</text>
+      <text x="586" y="166" font-size="9" fill="#475569" text-anchor="middle">探索・企図</text>
+    </g>
+    <g>
+      <rect x="312" y="182" width="96" height="38" rx="19" fill="#fcebe8" stroke="#b84a39" stroke-width="2"/>
+      <text x="360" y="199" font-size="11.5" font-weight="700" fill="#9a3426" text-anchor="middle">TPJ (SMG/STG)</text>
+      <text x="360" y="212" font-size="9.5" fill="#b84a39" text-anchor="middle">VAN 後方ハブ</text>
+    </g>
+    <g>
+      <rect x="516" y="194" width="88" height="38" rx="19" fill="#fcebe8" stroke="#b84a39" stroke-width="2"/>
+      <text x="560" y="211" font-size="11.5" font-weight="700" fill="#9a3426" text-anchor="middle">IFG / VFC</text>
+      <text x="560" y="224" font-size="9.5" fill="#b84a39" text-anchor="middle">VAN 前方</text>
+    </g>
+    <g>
+      <rect x="200" y="176" width="96" height="36" rx="18" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.8"/>
+      <text x="248" y="192" font-size="10.5" font-weight="700" fill="#314b85" text-anchor="middle">AG / 後部STS</text>
+      <text x="248" y="205" font-size="9.5" fill="#4f6cb0" text-anchor="middle">物体中心性焦点</text>
+    </g>
+    <!-- External Callouts (Left) -->
+    <g>
+      <rect x="14" y="68" width="144" height="68" rx="8" fill="#ffffff" stroke="#b7d5c8" stroke-width="1.2"/>
+      <text x="24" y="87" font-size="11" font-weight="700" fill="#1b4d3e">DAN（背側注意網）</text>
+      <text x="24" y="103" font-size="10" fill="#475569">IPS/SPL ↔ FEF</text>
+      <text x="24" y="118" font-size="9.8" fill="#475569">目標指向的注意・空間探索</text>
+      <text x="24" y="130" font-size="9.5" fill="#1b4d3e">※多くは直接損傷を免れる</text>
+      <line x1="158" y1="104" x2="262" y2="112" stroke="#1b4d3e" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
+    </g>
+    <g>
+      <rect x="14" y="166" width="144" height="66" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+      <text x="24" y="185" font-size="11" font-weight="700" fill="#314b85">物体中心性無視</text>
+      <text x="24" y="201" font-size="10" fill="#475569">AG・後部STS・MTG</text>
+      <text x="24" y="216" font-size="9.8" fill="#475569">＋腹側路（IFOF / ILF）</text>
+      <text x="24" y="227" font-size="9.5" fill="#4f6cb0">個々の物体の左側を無視</text>
+      <line x1="158" y1="196" x2="196" y2="194" stroke="#4f6cb0" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
+    </g>
+    <!-- External Callouts (Right) -->
+    <g>
+      <rect x="682" y="72" width="144" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="692" y="91" font-size="11" font-weight="700" fill="#334155">探索・運動企図性</text>
+      <text x="692" y="107" font-size="10" fill="#475569">DLPFC・運動前野</text>
+      <text x="692" y="122" font-size="9.8" fill="#475569">左方向への運動開始遅延</text>
+      <text x="692" y="133" font-size="9.5" fill="#475569">（方向性寡動 / Aiming）</text>
+      <line x1="682" y1="112" x2="625" y2="148" stroke="#475569" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
+    </g>
+    <g>
+      <rect x="682" y="176" width="144" height="78" rx="8" fill="#ffffff" stroke="#f0c4bc" stroke-width="1.2"/>
+      <text x="692" y="195" font-size="11" font-weight="700" fill="#9a3426">VAN（腹側注意網）</text>
+      <text x="692" y="211" font-size="10" fill="#475569">右 TPJ ↔ IFG / VFC</text>
+      <text x="692" y="226" font-size="9.8" fill="#475569">覚醒・顕著刺激・再定位</text>
+      <text x="692" y="241" font-size="9.5" font-weight="600" fill="#b84a39">右MCA梗塞で直接損傷</text>
+      <line x1="682" y1="214" x2="608" y2="213" stroke="#b84a39" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
+    </g>
+    <!-- Bottom Legend Panel -->
+    <rect x="18" y="330" width="804" height="106" rx="8" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.2"/>
+    <text x="34" y="351" font-size="11.5" font-weight="700" fill="#1b4d3e">凡例（ネットワーク・主要白質路と臨床的意義）</text>
+    <rect x="34" y="362" width="14" height="14" rx="4" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="1.5"/>
+    <text x="54" y="373" font-size="10.8" fill="#1e293b"><tspan font-weight="700">DAN</tspan>：背側注意網（IPS/SPL・FEF）</text>
+    <rect x="292" y="362" width="14" height="14" rx="4" fill="#fcebe8" stroke="#b84a39" stroke-width="1.5"/>
+    <text x="312" y="373" font-size="10.8" fill="#1e293b"><tspan font-weight="700">VAN</tspan>：腹側注意網（右TPJ・IFG/VFC）</text>
+    <rect x="572" y="362" width="14" height="14" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="592" y="373" font-size="10.8" fill="#1e293b"><tspan font-weight="700">サブタイプ領野</tspan>（DLPFC・AG/STS）</text>
+    <line x1="34" y1="400" x2="56" y2="400" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="64" y="404" font-size="10.8" fill="#1e293b"><tspan font-weight="700" fill="#92400e">SLF II</tspan>：DAN–VAN 橋渡し（USN 最強白質予測因子）</text>
+    <line x1="364" y1="400" x2="386" y2="400" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="394" y="404" font-size="10.8" fill="#1e293b"><tspan font-weight="700" fill="#991b1b">SLF III</tspan>：VAN 中核線維（TPJ–IFG）</text>
+    <line x1="600" y1="400" x2="622" y2="400" stroke="#4f6cb0" stroke-width="4" stroke-linecap="round"/>
+    <text x="630" y="404" font-size="10.8" fill="#1e293b"><tspan font-weight="700" fill="#314b85">IFOF</tspan>：後頭–側頭–前頭（物体中心性等）</text>
+    <text x="34" y="424" font-size="9.8" fill="#64748b">※模式図のため皮質領野と白質路（深部走行）を同一平面に重ねて表示。SLF II は下頭頂小葉・角回と背外側前頭前野/FEFを結び、自己中心性無視の中核的離断経路となる。</text>
+  </svg>
+  <p class="diagram-caption"><strong>図1の要点：</strong>右 MCA 領域梗塞では腹側注意ネットワーク（VAN：TPJ・IFG）とその深部を走る <strong>SLF II / SLF III・IFOF</strong> が同時に離断されやすく、とくに DAN と VAN を橋渡しする <strong>SLF II</strong> の損傷が USN の最強の白質予測因子となる (Corbetta & Shulman, 2011; Thiebaut de Schotten et al., 2014; Chechlacz et al., 2010)。</p>
+</figure>
+
 ### 3.2 コネクティビティに基づく USN サブタイプ分別表
 
 USN の臨床像は、損傷・離断された解剖学的ノードと白質連絡のパターンに応じて複数の軸で解離する。以下の4軸（参照枠・処理段階・空間領域・注意成分）で整理すると、行動課題とネットワーク仮説の対応が明確になる。
@@ -413,6 +570,129 @@ USN の重症度と慢性化を最も一貫して説明する解剖学的基盤�
   - 急性期右半球脳卒中 203例に支持ベクトル回帰ベース結合性病変症状マッピング（SVR-CLSM）を適用した研究では、直接の梗塞巣に含まれにくい領域も含め、**右上頭頂小葉（SPL）・右島皮質・右側頭極**の 3つが広範に離断される中心ハブとして同定され、さらに下前頭回・右中側頭回および左右眼窩前頭皮質間の半球間離断が CoC 重症度と関連した (Wiesen et al., 2022)。
 - **重症度依存的な白質結合の役割（健側半球の代償をめぐる統合モデル）**：
   - 従来、健側（左）半球は「過剰抑制（maladaptive）」なのか「代償（compensatory）」なのか議論が続いてきた。Kaufmann et al. (2024) は USN 患者 54例の DTI コネクトメトリー解析により、**初期重症度と残存白質結合の交互作用**を実証した。すなわち、**軽症 USN では病側（右）半球内の残存白質結合のみで良好な回復が得られる一方、中等度〜重症 USN の良好な回復には健側（左）半球内および半球間の白質結合が不可欠**であり、健側半球の代償的役割は初期重症度と残存構造結合に依存することが示された (Kaufmann et al., 2024)。
+
+<figure class="diagram-figure" aria-label="図2：水平断シェーマによる半球間機能結合（IHFC）不均衡と脳梁経路（膝部・体部 vs 膨大部・大鉗子）の臨床的役割">
+  <figcaption class="diagram-title">図2. 水平断（Axial）で見る半球間機能結合（IHFC）破綻と脳梁離断・治療反応性の関係</figcaption>
+  <svg viewBox="0 0 840 436" role="img" aria-labelledby="fig2-svg-title">
+    <title id="fig2-svg-title">脳水平断シェーマ。左半球（健側）と右半球（病側）における右VAN直接損傷、右DANの遠隔機能低下（Diaschisis）、左DANの相対的過活動、および脳梁膝部・体部（PA反応性）と脳梁膨大部・大鉗子（IHFC破綻・慢性化・cTBS反応性）の位置関係を示す。</title>
+    <defs>
+      <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#b84a39"/>
+      </marker>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#1b4d3e"/>
+      </marker>
+      <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#0f766e"/>
+      </marker>
+      <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#6d28d9"/>
+      </marker>
+    </defs>
+    <!-- Background -->
+    <rect x="0" y="0" width="840" height="436" rx="10" fill="#fbfdfb"/>
+    <!-- Orientation header -->
+    <text x="306" y="25" font-size="12" font-weight="700" fill="#1b4d3e" text-anchor="middle">左半球（健側：Left）</text>
+    <text x="420" y="25" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="middle">↑ 前方（前頭葉）</text>
+    <text x="534" y="25" font-size="12" font-weight="700" fill="#9a3426" text-anchor="middle">右半球（病側：Right）</text>
+    <!-- Left Hemisphere (Axial outline) -->
+    <path d="M 412 50 C 348 48, 282 76, 250 132 C 224 178, 224 238, 254 282 C 286 328, 354 338, 412 326 C 414 294, 414 82, 412 50 Z" fill="#f2f6f4" stroke="#8da299" stroke-width="2.2"/>
+    <!-- Right Hemisphere (Axial outline) -->
+    <path d="M 428 50 C 492 48, 558 76, 590 132 C 616 178, 616 238, 586 282 C 554 328, 486 338, 428 326 C 426 294, 426 82, 428 50 Z" fill="#f2f6f4" stroke="#8da299" stroke-width="2.2"/>
+    <!-- Midline interhemispheric fissure -->
+    <line x1="420" y1="44" x2="420" y2="334" stroke="#cbd5d0" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- Corpus Callosum: Genu / Body (anterior bridge) -->
+    <path d="M 358 124 Q 420 104 482 124" fill="none" stroke="#0f766e" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+    <path d="M 358 124 Q 420 104 482 124" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="366" y="88" width="108" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="420" y="103" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">脳梁膝部・体部</text>
+    <!-- Corpus Callosum: Splenium / Forceps major (posterior bridge) -->
+    <path d="M 344 268 Q 420 290 496 268" fill="none" stroke="#6d28d9" stroke-width="15" stroke-linecap="round" opacity="0.22"/>
+    <path d="M 344 268 Q 420 290 496 268" fill="none" stroke="#6d28d9" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <rect x="352" y="286" width="136" height="22" rx="11" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+    <text x="420" y="301" font-size="10.2" font-weight="700" fill="#5b21b6" text-anchor="middle">脳梁膨大部・大鉗子</text>
+    <!-- Right Hemisphere Direct Lesion (VAN + SLF II/III) -->
+    <ellipse cx="556" cy="176" rx="44" ry="50" fill="#fde2dd" stroke="#b84a39" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="556" y="168" font-size="10.8" font-weight="700" fill="#9a3426" text-anchor="middle">右 VAN 損傷</text>
+    <text x="556" y="183" font-size="9.6" font-weight="600" fill="#b84a39" text-anchor="middle">＋ SLF II/III</text>
+    <text x="556" y="196" font-size="9.3" fill="#b84a39" text-anchor="middle">直接離断</text>
+    <!-- Left DAN (Intact / Relative Hyperactivity) -->
+    <g>
+      <rect x="262" y="206" width="110" height="48" rx="12" fill="#dcfce7" stroke="#1b4d3e" stroke-width="2.2"/>
+      <text x="317" y="224" font-size="11.2" font-weight="700" fill="#1b4d3e" text-anchor="middle">左 DAN (IPS/SPL)</text>
+      <text x="317" y="241" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">↑ 相対的過活動</text>
+    </g>
+    <!-- Right DAN (Structurally spared / Diaschisis hypoactivity) -->
+    <g>
+      <rect x="468" y="206" width="110" height="48" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="523" y="224" font-size="11.2" font-weight="700" fill="#475569" text-anchor="middle">右 DAN (IPS/SPL)</text>
+      <text x="523" y="241" font-size="9.8" font-weight="700" fill="#b84a39" text-anchor="middle">↓ 遠隔低下 (Diaschisis)</text>
+    </g>
+    <!-- Diaschisis arrow from Right VAN lesion to Right DAN -->
+    <path d="M 518 186 Q 498 194 498 204" fill="none" stroke="#b84a39" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrow-coral)"/>
+    <!-- IHFC Breakdown arrow between Left DAN and Right DAN -->
+    <line x1="376" y1="230" x2="464" y2="230" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <rect x="387" y="218" width="66" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="420" y="233" font-size="10.2" font-weight="700" fill="#991b1b" text-anchor="middle">IHFC 低下</text>
+    <!-- Rightward spatial bias indicator -->
+    <path d="M 282 178 Q 345 154 402 168" fill="none" stroke="#1b4d3e" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <rect x="266" y="148" width="134" height="20" rx="10" fill="#ffffff" stroke="#b7d5c8" stroke-width="1.2"/>
+    <text x="333" y="162" font-size="9.8" font-weight="700" fill="#1b4d3e" text-anchor="middle">右側への空間バイアス →</text>
+    <!-- Left Margin Clinical Annotation Boxes -->
+    <g>
+      <rect x="14" y="64" width="194" height="84" rx="8" fill="#ffffff" stroke="#b7d5c8" stroke-width="1.2"/>
+      <text x="24" y="83" font-size="10.8" font-weight="700" fill="#1b4d3e">健側（左）半球の重症度依存性</text>
+      <text x="24" y="99" font-size="9.6" fill="#475569">・軽症：右半球内の残存路で回復</text>
+      <text x="24" y="114" font-size="9.6" fill="#475569">・中等度〜重症：健側半球内および</text>
+      <text x="24" y="128" font-size="9.6" fill="#475569">　半球間白質結合が回復に不可欠</text>
+      <text x="24" y="141" font-size="9.2" fill="#1b4d3e">（単純な「健側＝悪」ではない）</text>
+    </g>
+    <g>
+      <rect x="14" y="176" width="194" height="102" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+      <text x="24" y="195" font-size="10.8" font-weight="700" fill="#5b21b6">NIBS（左頭頂 cTBS 等）と脳梁</text>
+      <text x="24" y="211" font-size="9.6" fill="#475569">・左 PPC への抑制刺激により</text>
+      <text x="24" y="225" font-size="9.6" fill="#475569">　左右 DAN 不均衡を是正</text>
+      <text x="24" y="241" font-size="9.6" font-weight="600" fill="#5b21b6">・反応の鍵：脳梁膨大部・大鉗子</text>
+      <text x="24" y="255" font-size="9.6" fill="#475569">　の残存がレスポンダーを規定</text>
+      <text x="24" y="269" font-size="9.2" fill="#64748b">（重度離断例では効果が減弱）</text>
+      <line x1="208" y1="230" x2="258" y2="230" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-violet)"/>
+    </g>
+    <!-- Right Margin Clinical Annotation Boxes -->
+    <g>
+      <rect x="632" y="64" width="194" height="84" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+      <text x="642" y="83" font-size="10.8" font-weight="700" fill="#0f766e">脳梁膝部・体部とプリズム適応</text>
+      <text x="642" y="99" font-size="9.6" fill="#475569">・前方脳梁（膝部・体部）および</text>
+      <text x="642" y="113" font-size="9.6" fill="#475569">　前頭頭頂路の保存がプリズム</text>
+      <text x="642" y="127" font-size="9.6" fill="#475569">　適応（PA）の反応性と関連</text>
+      <text x="642" y="141" font-size="9.2" fill="#0f766e">（小脳–頭頂–前頭路の再較正）</text>
+      <line x1="632" y1="108" x2="486" y2="118" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-teal)"/>
+    </g>
+    <g>
+      <rect x="632" y="176" width="194" height="102" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.2"/>
+      <text x="642" y="195" font-size="10.8" font-weight="700" fill="#5b21b6">脳梁膨大部離断と慢性化</text>
+      <text x="642" y="211" font-size="9.6" fill="#475569">・大鉗子（Forceps major）は</text>
+      <text x="642" y="225" font-size="9.6" fill="#475569">　左右の頭頂葉・後頭葉を結合</text>
+      <text x="642" y="241" font-size="9.6" font-weight="600" fill="#9a3426">・膨大部の FA 低下・離断は</text>
+      <text x="642" y="255" font-size="9.6" fill="#475569">　半球間の代償的調整を断ち、</text>
+      <text x="642" y="269" font-size="9.6" fill="#475569">　1年以上の慢性化を強く予測</text>
+      <line x1="632" y1="264" x2="502" y2="268" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-violet)"/>
+    </g>
+    <!-- Posterior orientation -->
+    <text x="420" y="346" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="middle">↓ 後方（後頭葉）</text>
+    <!-- Bottom Legend Panel -->
+    <rect x="18" y="360" width="804" height="64" rx="8" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.2"/>
+    <rect x="34" y="375" width="14" height="14" rx="4" fill="#fde2dd" stroke="#b84a39" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="54" y="386" font-size="10.5" fill="#1e293b"><tspan font-weight="700">直接損傷巣</tspan>（右VAN・SLF II/III）</text>
+    <rect x="242" y="375" width="14" height="14" rx="4" fill="#dcfce7" stroke="#1b4d3e" stroke-width="1.6"/>
+    <text x="262" y="386" font-size="10.5" fill="#1e293b"><tspan font-weight="700">左 DAN 過活動 ↑</tspan> / 右 DAN 遠隔低下 ↓</text>
+    <line x1="484" y1="382" x2="506" y2="382" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+    <text x="514" y="386" font-size="10.5" fill="#1e293b"><tspan font-weight="700" fill="#0f766e">脳梁膝部・体部</tspan>（PA反応性）</text>
+    <line x1="674" y1="382" x2="696" y2="382" stroke="#6d28d9" stroke-width="4" stroke-dasharray="5 3" stroke-linecap="round"/>
+    <text x="704" y="386" font-size="10.5" fill="#1e293b"><tspan font-weight="700" fill="#5b21b6">膨大部</tspan>（IHFC・慢性化）</text>
+    <text x="34" y="410" font-size="9.8" fill="#64748b">※本図は神経学的視点（左が左半球、右が右半球）で描画。臨床 MRI（放射線学的視点）読影時は左右反転に留意。</text>
+  </svg>
+  <p class="diagram-caption"><strong>図2の要点：</strong>右 VAN 損傷により構造的に無傷な右 DAN が遠隔機能低下（Diaschisis）に陥ると、左右 IPS 間の<strong>半球間機能結合（IHFC）</strong>が破綻する (He et al., 2007; Carter et al., 2010)。さらに<strong>脳梁膨大部・大鉗子</strong>の離断は慢性化と cTBS 反応性を左右し、<strong>脳梁膝部・体部</strong>の保存は PA 反応性に関連する (Lunven et al., 2015; Lunven et al., 2019; Nyffeler et al., 2019; Kaufmann et al., 2024)。</p>
+</figure>
 
 ### 4.2 機能結合（rs-fMRI）
 
