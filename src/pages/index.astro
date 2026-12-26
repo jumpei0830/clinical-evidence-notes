@@ -13,8 +13,16 @@ const tagSet = new Set<string>([...SITE_CONFIG.tags]);
 
 const categoryCounts = new Map<string, number>();
 const tagCounts = new Map<string, number>();
+const trackCounts = {
+  all: allArticles.length,
+  clinical: 0,
+  connectivity: 0,
+};
 
 for (const article of allArticles) {
+  const track = article.data.track ?? 'clinical';
+  trackCounts[track] += 1;
+
   for (const cat of article.data.categories) {
     categorySet.add(cat);
     categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1);
@@ -27,6 +35,11 @@ for (const article of allArticles) {
 
 const categories = Array.from(categorySet);
 const tags = Array.from(tagSet);
+const trackList = [
+  SITE_CONFIG.tracks.all,
+  SITE_CONFIG.tracks.clinical,
+  SITE_CONFIG.tracks.connectivity,
+] as const;
 
 function stripMarkdownForSearch(md: string): string {
   return md
@@ -37,14 +50,18 @@ function stripMarkdownForSearch(md: string): string {
     .trim();
 }
 
-const articleCards = allArticles.map((article) => {
+const articleCards = allArticles.map((article, index) => {
   const refText = article.data.references
-    .map((r) => `${r.citation} ${r.doi} ${r.pmid}`)
+    .map((r) => `${r.citeKey ?? ''} ${r.citation} ${r.doi} ${r.pmid}`)
     .join(' ');
+  const track = article.data.track ?? 'clinical';
+  const trackLabel = SITE_CONFIG.tracks[track].label;
+
   const rawSearchText = [
     article.data.title,
     article.data.titleEn,
     article.data.summary,
+    trackLabel,
     article.data.categories.join(' '),
     article.data.tags.join(' '),
     article.data.phase.join(' '),
@@ -58,10 +75,32 @@ const articleCards = allArticles.map((article) => {
 
   return {
     id: article.id,
+    order: index,
+    track,
+    trackLabel,
+    isHub: Boolean(article.data.isHub),
     data: article.data,
     searchText: rawSearchText,
   };
 });
+
+const trackMetaMap = {
+  all: {
+    label: SITE_CONFIG.tracks.all.label,
+    description: SITE_CONFIG.tracks.all.description,
+    count: trackCounts.all,
+  },
+  clinical: {
+    label: SITE_CONFIG.tracks.clinical.label,
+    description: SITE_CONFIG.tracks.clinical.description,
+    count: trackCounts.clinical,
+  },
+  connectivity: {
+    label: SITE_CONFIG.tracks.connectivity.label,
+    description: SITE_CONFIG.tracks.connectivity.description,
+    count: trackCounts.connectivity,
+  },
+};
 ---
 
 <BaseLayout currentPath="/">
@@ -84,6 +123,36 @@ const articleCards = allArticles.map((article) => {
 
   <section class="catalog-section" aria-label="記事検索と一覧">
     <div class="container">
+      <div
+        class="track-switcher"
+        id="track-switcher"
+        data-track-meta={JSON.stringify(trackMetaMap)}
+      >
+        <div class="track-tabs" role="tablist" aria-label="大分類トラック切替">
+          {
+            trackList.map((trackItem) => (
+              <button
+                type="button"
+                role="tab"
+                id={`track-tab-${trackItem.id}`}
+                class="track-tab"
+                data-filter-track={trackItem.id}
+                aria-selected={trackItem.id === 'all' ? 'true' : 'false'}
+              >
+                <span class="track-tab-label">{trackItem.label}</span>
+                <span class="track-tab-count">{trackCounts[trackItem.id]}</span>
+              </button>
+            ))
+          }
+        </div>
+        <div class="track-description-bar" aria-live="polite">
+          <span class="track-description-dot" aria-hidden="true"></span>
+          <p class="track-description-text" id="track-description-text">
+            {SITE_CONFIG.tracks.all.description}
+          </p>
+        </div>
+      </div>
+
       <div class="filter-panel">
         <div class="search-box-wrap">
           <span class="search-icon" aria-hidden="true">
@@ -96,7 +165,7 @@ const articleCards = allArticles.map((article) => {
             id="article-search-input"
             type="search"
             class="search-input"
-            placeholder="キーワードで全文検索（例：心不全、白質病変、MoCA、実行機能）"
+            placeholder="キーワードで全文検索（例：心不全、白質病変、USN、Disconnectome、MoCA）"
             aria-label="記事をキーワードで全文検索"
             autocomplete="off"
           />
@@ -122,7 +191,7 @@ const articleCards = allArticles.map((article) => {
                 aria-pressed="true"
               >
                 すべて
-                <span class="filter-count">{allArticles.length}</span>
+                <span class="filter-count" data-count-target="ALL">{allArticles.length}</span>
               </button>
               {
                 categories.map((cat) => (
@@ -133,7 +202,9 @@ const articleCards = allArticles.map((article) => {
                     aria-pressed="false"
                   >
                     {cat}
-                    <span class="filter-count">{categoryCounts.get(cat) ?? 0}</span>
+                    <span class="filter-count" data-count-category={cat}>
+                      {categoryCounts.get(cat) ?? 0}
+                    </span>
                   </button>
                 ))
               }
@@ -152,7 +223,9 @@ const articleCards = allArticles.map((article) => {
                     aria-pressed="false"
                   >
                     #{tag}
-                    <span class="filter-count">{tagCounts.get(tag) ?? 0}</span>
+                    <span class="filter-count" data-count-tag={tag}>
+                      {tagCounts.get(tag) ?? 0}
+                    </span>
                   </button>
                 ))
               }
@@ -170,17 +243,46 @@ const articleCards = allArticles.map((article) => {
         </button>
       </div>
 
+      <div class="hub-section" id="hub-section" hidden>
+        <div class="hub-section-header">
+          <span class="hub-section-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 17v5" />
+              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+            </svg>
+          </span>
+          <h2 class="hub-section-label">総論・ハブ記事（基礎枠組み）</h2>
+        </div>
+        <div class="article-list hub-list" id="hub-list"></div>
+      </div>
+
+      <h2 class="regular-section-label" id="regular-section-label" hidden>
+        各論・テーマ別記事
+      </h2>
+
       <div class="article-list" id="article-list">
         {
           articleCards.map((item) => (
             <article
               class="article-card"
+              data-order={String(item.order)}
+              data-track={item.track}
+              data-is-hub={item.isHub ? 'true' : 'false'}
               data-categories={JSON.stringify(item.data.categories)}
               data-tags={JSON.stringify(item.data.tags)}
               data-search={item.searchText}
             >
               <div class="article-card-meta-top">
                 <div class="article-card-categories">
+                  <span
+                    class={`track-badge track-badge-${item.track}`}
+                    data-card-track-badge
+                  >
+                    {item.trackLabel}
+                  </span>
+                  {item.isHub && (
+                    <span class="hub-badge">総論・ハブ</span>
+                  )}
                   {item.data.categories.map((cat) => (
                     <span class="category-badge">{cat}</span>
                   ))}
@@ -219,7 +321,7 @@ const articleCards = allArticles.map((article) => {
 
       <div class="empty-state" id="empty-state" hidden>
         <h3>条件に一致する記事が見つかりませんでした</h3>
-        <p>キーワードを変更するか、領域カテゴリ・記事タイプの絞り込みを解除してお試しください。</p>
+        <p>キーワードを変更するか、大分類・領域カテゴリ・記事タイプの絞り込みを解除してお試しください。</p>
         <button type="button" id="empty-reset-btn" class="reset-filters-btn">
           すべての記事を表示する
         </button>
@@ -228,6 +330,26 @@ const articleCards = allArticles.map((article) => {
   </section>
 
   <script>
+    type TrackFilterId = 'all' | 'clinical' | 'connectivity';
+    interface TrackMeta {
+      label: string;
+      description: string;
+      count: number;
+    }
+
+    const trackSwitcher = document.getElementById('track-switcher');
+    const trackMeta: Record<TrackFilterId, TrackMeta> = JSON.parse(
+      trackSwitcher?.dataset.trackMeta || '{}'
+    );
+    const trackTabs = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-filter-track]')
+    );
+    const trackDescriptionEl = document.getElementById('track-description-text');
+    const hubSection = document.getElementById('hub-section');
+    const hubList = document.getElementById('hub-list');
+    const regularSectionLabel = document.getElementById('regular-section-label');
+    const articleList = document.getElementById('article-list');
+
     const searchInput = document.getElementById('article-search-input') as HTMLInputElement | null;
     const clearBtn = document.getElementById('search-clear-btn') as HTMLButtonElement | null;
     const resetBtn = document.getElementById('reset-filters-btn') as HTMLButtonElement | null;
@@ -240,10 +362,73 @@ const articleCards = allArticles.map((article) => {
     const tagButtons = Array.from(
       document.querySelectorAll<HTMLButtonElement>('[data-filter-tag]')
     );
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.article-card'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.article-card')).sort(
+      (a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0)
+    );
 
     const selectedCategories = new Set<string>();
     const selectedTags = new Set<string>();
+    let selectedTrack: TrackFilterId = 'all';
+
+    function parseTrackFromUrl(): TrackFilterId {
+      const param = new URLSearchParams(window.location.search).get('track');
+      if (param === 'clinical' || param === 'connectivity') {
+        return param;
+      }
+      return 'all';
+    }
+
+    function syncTrackToUrl(track: TrackFilterId) {
+      const url = new URL(window.location.href);
+      if (track === 'all') {
+        url.searchParams.delete('track');
+      } else {
+        url.searchParams.set('track', track);
+      }
+      const next = url.pathname + (url.search ? url.search : '') + url.hash;
+      window.history.replaceState(null, '', next);
+    }
+
+    function updateTrackUI() {
+      trackTabs.forEach((tab) => {
+        const id = tab.dataset.filterTrack as TrackFilterId | undefined;
+        const isActive = id === selectedTrack;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.classList.toggle('is-active', isActive);
+      });
+
+      const meta = trackMeta[selectedTrack];
+      if (trackDescriptionEl && meta) {
+        trackDescriptionEl.textContent = meta.description;
+      }
+
+      // Update category and tag button counts to reflect the currently active track
+      const trackScopedCards = cards.filter(
+        (card) => selectedTrack === 'all' || card.dataset.track === selectedTrack
+      );
+      const catCounts = new Map<string, number>();
+      const tagCounts = new Map<string, number>();
+
+      trackScopedCards.forEach((card) => {
+        const cats: string[] = JSON.parse(card.dataset.categories || '[]');
+        const tags: string[] = JSON.parse(card.dataset.tags || '[]');
+        cats.forEach((c) => catCounts.set(c, (catCounts.get(c) || 0) + 1));
+        tags.forEach((t) => tagCounts.set(t, (tagCounts.get(t) || 0) + 1));
+      });
+
+      const allCatCountEl = document.querySelector<HTMLElement>('[data-count-target="ALL"]');
+      if (allCatCountEl) {
+        allCatCountEl.textContent = String(trackScopedCards.length);
+      }
+      document.querySelectorAll<HTMLElement>('[data-count-category]').forEach((el) => {
+        const key = el.dataset.countCategory || '';
+        el.textContent = String(catCounts.get(key) || 0);
+      });
+      document.querySelectorAll<HTMLElement>('[data-count-tag]').forEach((el) => {
+        const key = el.dataset.countTag || '';
+        el.textContent = String(tagCounts.get(key) || 0);
+      });
+    }
 
     function updateFilterUI() {
       const allBtn = categoryButtons.find((b) => b.dataset.filterCategory === 'ALL');
@@ -273,11 +458,20 @@ const articleCards = allArticles.map((article) => {
       }
 
       let visibleCount = 0;
+      let trackTotal = 0;
+      const visibleHubCards: HTMLElement[] = [];
+      const visibleRegularCards: HTMLElement[] = [];
+      const shouldPinHub = selectedTrack !== 'all';
 
       cards.forEach((card) => {
+        const cardTrack = (card.dataset.track || 'clinical') as TrackFilterId;
+        const isHub = card.dataset.isHub === 'true';
         const cardCategories: string[] = JSON.parse(card.dataset.categories || '[]');
         const cardTags: string[] = JSON.parse(card.dataset.tags || '[]');
         const cardSearch = card.dataset.search || '';
+
+        const matchesTrack = selectedTrack === 'all' || cardTrack === selectedTrack;
+        if (matchesTrack) trackTotal += 1;
 
         const matchesCategory =
           selectedCategories.size === 0 ||
@@ -291,20 +485,60 @@ const articleCards = allArticles.map((article) => {
           queryTerms.length === 0 ||
           queryTerms.every((term) => cardSearch.includes(term));
 
-        const visible = matchesCategory && matchesTags && matchesQuery;
+        const visible = matchesTrack && matchesCategory && matchesTags && matchesQuery;
         card.hidden = !visible;
-        if (visible) visibleCount += 1;
+
+        // Show subtle track badge in "すべて" view; hide redundant track badge when already inside that track tab
+        const badgeEl = card.querySelector<HTMLElement>('[data-card-track-badge]');
+        if (badgeEl) {
+          badgeEl.hidden = selectedTrack !== 'all';
+        }
+
+        const pinnedNow = visible && shouldPinHub && isHub;
+        card.classList.toggle('is-hub-card', pinnedNow);
+
+        if (visible) {
+          visibleCount += 1;
+          if (pinnedNow) {
+            visibleHubCards.push(card);
+          } else {
+            visibleRegularCards.push(card);
+          }
+        }
       });
 
-      const hasActiveFilter =
+      // Arrange DOM nodes cleanly without duplicating cards
+      if (hubList && articleList) {
+        visibleHubCards.forEach((card) => hubList.appendChild(card));
+        cards.forEach((card) => {
+          if (!visibleHubCards.includes(card)) {
+            articleList.appendChild(card);
+          }
+        });
+      }
+
+      const hasHubSection = visibleHubCards.length > 0;
+      if (hubSection) {
+        hubSection.hidden = !hasHubSection;
+      }
+      if (regularSectionLabel) {
+        regularSectionLabel.hidden = !(hasHubSection && visibleRegularCards.length > 0);
+      }
+
+      const hasActiveSubFilter =
         queryTerms.length > 0 || selectedCategories.size > 0 || selectedTags.size > 0;
 
       if (resetBtn) {
-        resetBtn.hidden = !hasActiveFilter;
+        resetBtn.hidden = !hasActiveSubFilter;
       }
 
       if (resultsSummary) {
-        resultsSummary.innerHTML = `全 <strong>${cards.length}</strong> 件中 <strong>${visibleCount}</strong> 件を表示`;
+        const meta = trackMeta[selectedTrack];
+        if (selectedTrack === 'all') {
+          resultsSummary.innerHTML = `全 <strong>${trackTotal}</strong> 件中 <strong>${visibleCount}</strong> 件を表示`;
+        } else {
+          resultsSummary.innerHTML = `${meta?.label ?? ''} 全 <strong>${trackTotal}</strong> 件中 <strong>${visibleCount}</strong> 件を表示`;
+        }
       }
 
       if (emptyState) {
@@ -312,13 +546,35 @@ const articleCards = allArticles.map((article) => {
       }
     }
 
-    function resetAll() {
+    function resetSubFilters() {
       selectedCategories.clear();
       selectedTags.clear();
       if (searchInput) searchInput.value = '';
       updateFilterUI();
       applyFilters();
     }
+
+    function resetEverything() {
+      selectedTrack = 'all';
+      syncTrackToUrl('all');
+      selectedCategories.clear();
+      selectedTags.clear();
+      if (searchInput) searchInput.value = '';
+      updateTrackUI();
+      updateFilterUI();
+      applyFilters();
+    }
+
+    trackTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const nextTrack = tab.dataset.filterTrack as TrackFilterId | undefined;
+        if (!nextTrack || nextTrack === selectedTrack) return;
+        selectedTrack = nextTrack;
+        syncTrackToUrl(selectedTrack);
+        updateTrackUI();
+        applyFilters();
+      });
+    });
 
     categoryButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -359,7 +615,13 @@ const articleCards = allArticles.map((article) => {
       applyFilters();
     });
 
-    resetBtn?.addEventListener('click', resetAll);
-    emptyResetBtn?.addEventListener('click', resetAll);
+    resetBtn?.addEventListener('click', resetSubFilters);
+    emptyResetBtn?.addEventListener('click', resetEverything);
+
+    // Initialize from URL query parameter (?track=connectivity / ?track=clinical)
+    selectedTrack = parseTrackFromUrl();
+    updateTrackUI();
+    updateFilterUI();
+    applyFilters();
   </script>
 </BaseLayout>

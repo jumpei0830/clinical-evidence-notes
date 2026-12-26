@@ -25,6 +25,8 @@ evidenceTypes:
   - "神経画像・EEG/MEG研究"
   - "ランダム化比較試験（RCT）"
 status: "published"
+track: "connectivity"
+isHub: true
 references:
   - id: 1
     citeKey: "Carrera & Tononi, 2014"

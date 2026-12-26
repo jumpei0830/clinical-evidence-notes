@@ -17,6 +17,28 @@ export const SITE_CONFIG = {
   editorialNote:
     'すべての記述は査読論文・公式ガイドライン等の一次文献に基づいて整理し、未検証箇所は「要一次文献確認」と明示しています。',
 
+  /** 大分類トラック定義（トップページのタブ表示および説明文を一元管理） */
+  tracks: {
+    all: {
+      id: 'all',
+      label: 'すべて',
+      description:
+        '疾患別の臨床管理エビデンスから脳機能・コネクティビティ研究ノートまで、すべての記事を横断して参照できます。',
+    },
+    clinical: {
+      id: 'clinical',
+      label: '疾患・臨床管理',
+      description:
+        '循環器・ICU・脳神経・呼吸器などの疾患別エビデンスと臨床管理',
+    },
+    connectivity: {
+      id: 'connectivity',
+      label: '脳機能・コネクティビティ',
+      description:
+        'EEG/MEG・fMRI・Disconnectome等による高次脳機能の分別・詳細評価とリハ応用',
+    },
+  } as const,
+
   /** 定義済みの領域カテゴリ（絞り込みボタンの表示順） */
   categories: [
     '循環器・心不全',
@@ -40,3 +62,6 @@ export const SITE_CONFIG = {
   /** 著作権・フッター表記 */
   copyrightHolder: 'Clinical Evidence Notes',
 };
+
+export type TrackId = 'clinical' | 'connectivity';
+export type TrackFilterId = 'all' | TrackId;

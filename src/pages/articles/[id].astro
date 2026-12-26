@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ReferencesList from '../../components/ReferencesList.astro';
+import { SITE_CONFIG } from '../../config/site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -15,6 +16,9 @@ export async function getStaticPaths() {
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
 const { data } = article;
+const articleTrack = data.track ?? 'clinical';
+const trackInfo = SITE_CONFIG.tracks[articleTrack];
+const trackHref = `/?track=${articleTrack}`;
 
 // Automatically number the References section if body h2 headings use numbered prefixes (e.g. "7. ...")
 const h2Headings = headings.filter((h) => h.depth === 2);
@@ -50,7 +54,7 @@ const tocHeadings = [
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
         <li><a href="/">記事一覧</a></li>
-        <li><span>{data.categories[0]}</span></li>
+        <li><a href={trackHref}>{trackInfo.label}</a></li>
         <li aria-current="page"><span>{data.title}</span></li>
       </ol>
     </nav>
@@ -73,6 +77,10 @@ const tocHeadings = [
       }
 
       <div class="article-categories-row">
+        <a href={trackHref} class={`track-badge track-badge-${articleTrack} track-badge-link`}>
+          {trackInfo.label}
+        </a>
+        {data.isHub && <span class="hub-badge">総論・ハブ</span>}
         {data.categories.map((cat) => <span class="category-badge">{cat}</span>)}
         {
           data.status === 'template' && (
@@ -139,9 +147,14 @@ const tocHeadings = [
         />
 
         <div class="article-bottom-nav">
-          <a href="/" class="back-link">
-            <span aria-hidden="true">&larr;</span> 記事一覧へ戻る
-          </a>
+          <div class="article-bottom-links">
+            <a href={trackHref} class="back-link">
+              <span aria-hidden="true">&larr;</span> 「{trackInfo.label}」一覧へ戻る
+            </a>
+            <a href="/" class="back-link-secondary">
+              すべての記事一覧
+            </a>
+          </div>
           <a href="/policy" class="hero-policy-link">
             編集方針・免責事項
           </a>

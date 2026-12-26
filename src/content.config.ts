@@ -41,7 +41,11 @@ const articles = defineCollection({
     evidenceTypes: z.array(z.string().min(1)).optional().default([]),
     /** 記事ステータス（published: 通常公開、template: レイアウト確認用・一次文献追記前） */
     status: z.enum(['published', 'template']).optional().default('published'),
-    /** 参考文献リスト（バンクーバー方式） */
+    /** 大分類トラック（clinical: 疾患・臨床管理、connectivity: 脳機能・コネクティビティ） */
+    track: z.enum(['clinical', 'connectivity']).optional().default('clinical'),
+    /** 該当トラックの総論・ハブ記事として最上部にピン留め強調表示するフラグ */
+    isHub: z.boolean().optional().default(false),
+    /** 参考文献リスト（著者-年方式） */
     references: z.array(referenceSchema).optional().default([]),
   }),
 });

@@ -23,6 +23,7 @@ evidenceTypes:
   - "神経画像・白質トラクトグラフィー研究"
   - "EEG / MEG 神経生理研究"
 status: "published"
+track: "connectivity"
 references:
   - id: 1
     citeKey: "Esposito et al., 2021"
