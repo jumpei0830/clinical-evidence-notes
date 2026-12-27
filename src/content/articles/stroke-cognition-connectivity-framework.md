@@ -316,6 +316,25 @@ references:
 </ul>
 </div>
 
+<details class="glossary-details">
+  <summary>本記事の主要略語・結合指標・大規模ネットワークの早見表（クリックで開閉）</summary>
+  <div class="glossary-body">
+
+| 分類 | 略語 | 正式名称（日本語訳） | 臨床・ネットワーク上の役割（ひとこと） |
+|---|---|---|---|
+| **結合の3層** | **SC / FC / EC** | Structural / Functional / Effective Connectivity | SC＝白質の物理配線、FC＝時系列の統計的同期（無向）、EC＝因果的方向性（DCM・Granger等）。 |
+| **構造・間接法** | **Disconnectome / SDC** | 構造ディスコネクトーム / 構造離断 | 日常臨床 CT/MRI の病変マスクを標準白質アトラスに投影し、離断された白質路を推定する手法。 |
+| **間接機能法** | **LNM** | Lesion Network Mapping | 病変部位を標準 rs-fMRI コネクトームに投影して症状ネットワークを局在化する手法（直接 FC の代替には制約）。 |
+| **EEG/MEG 指標** | **imCoh / PLI / wPLI / oAEC** | 虚数部コヒーレンス / 位相遅延指数 / 直交化振幅包絡相関 | 体積伝導・空間信号漏洩によるゼロ位相遅延の偽結合を除外するための標準的な機能結合指標。 |
+| **振動・グラフ** | **CTC / PAC / Q** | Communication through Coherence / 位相振幅結合 / モジュール性 | 振動同期による選択的通信（CTC）、θ位相–γ振幅の多項目符号化（PAC）、ネットワークの統合と分離度（Q）。 |
+| **動態表現型** | **IHFC** | Interhemispheric Functional Connectivity（半球間機能結合） | 左右相同領域間の機能結合。脳卒中亜急性期に最一貫して低下し、回復が行動改善と並行する。 |
+| **大規模網** | **DAN / VAN** | 背側注意網 / 腹側注意網 | DAN＝目標指向的空間注意（IPS–FEF）、VAN＝右優位の顕著刺激再定位・覚醒（TPJ–IFG）。 |
+| **トリプル網** | **SN / FPN(CEN) / DMN** | サリエンス網 / 前頭頭頂実行網 / デフォルトモード網 | SN（AI・dACC）が外的課題の FPN と内的思考・記憶の DMN の動的切替を仲介。PSCI では DMN 低下が中核。 |
+| **臨床症候** | **PSCI / CMD / PSF** | 脳卒中後認知機能障害 / 認知運動解離 / 脳卒中後疲労 | PSCI＝発症1年以内に約半数、CMD＝行動無反応でも fMRI/EEG で課題応答を認める状態（15〜25%）。 |
+
+  </div>
+</details>
+
 ## 2. 背景：なぜ従来の机上検査・局在論だけでは分別しきれないのか
 
 脳卒中後の認知機能障害（post-stroke cognitive impairment: PSCI）は、発症後1年以内に約半数（12コホート統合解析 n=2,950 で 43.6%）に認められ、5年以内に最大3分の1が認知症へ移行すると報告されている (Weaver et al., 2021; El Husseini et al., 2023)。しかし、欧州脳卒中機構・欧州神経学会（ESO/EAN）2021年合同ガイドラインおよび AHA/ASA 2023年サイエンティフィック・ステートメントが指摘するように、PSCI の病態解明、個別予後予測、および認知リハビリテーションの標準化には依然として大きなエビデンスギャップが残されている (Quinn et al., 2021; El Husseini et al., 2023)。その根本原因の一つが、従来の「局所病変と単一機能の一対一対応（古典的局在論）」および「机上検査の合計点ベースの評価」の限界にある (Corbetta et al., 2018; Guggisberg et al., 2019)。
@@ -360,6 +379,143 @@ references:
 | **rs-fMRI（安静時機能的 MRI）** | **時間**：秒単位（0.7〜2秒、低）<br>**空間**：約2〜3mm（高、皮質下・深部核も均質に描出） | シード相関、全脳 FC 行列、ICA、半球間相同部位結合（IHFC）、モジュール性（Q） (Yeo et al., 2011; Siegel et al., 2016a; Siegel et al., 2018) | 皮質から視床・基底核・小脳まで全脳の大規模ネットワーク空間構造を高解像度に描出。課題負荷不要で重症例にも施行可能 (Veldsman et al., 2015; Guggisberg et al., 2019)。 | BOLD 信号は神経活動の間接指標であり、高齢・脳卒中患者では**神経血管カップリング（neurovascular coupling）変容**や標準 HRF の破綻が生じる (Veldsman et al., 2015)。亜急性期脳卒中の **30%**（1年後でも約 **10%**）に有意な**血行動態遅延（hemodynamic lag）**が認められ、見かけの FC 異常を惹起する（ただし遅延補正後も運動・注意の FC–行動相関は残存する） (Siegel et al., 2016b)。体動・病変部位レジストレーション誤差にも注意 (Corbetta et al., 2018)。 | **中程度**（研究病院では可能だが、ルーチン臨床・急性期反復撮像にはコスト・撮像時間・禁忌の制約） |
 | **DTI / 構造 Disconnectome / LNM** | **時間**：静的（構造）<br>**空間**：1〜2mm（高） | **直接 DTI**：FA、トラクトグラフィ (Rosenzopf et al., 2022)<br>**間接 Disconnectome**：標準白質アトラス投影 (Foulon et al., 2018; Thiebaut de Schotten et al., 2020; Talozzi et al., 2023)<br>**LNM**：標準 rs-fMRI 投影 (Boes et al., 2015; Fox, 2018) | **間接 Disconnectome・LNM** は日常臨床の T1/T2/FLAIR/CT 病変マスクのみで全脳の離断確率やネットワーク局在を推定できる (Boes et al., 2015; Foulon et al., 2018)。1,333例の脳卒中から590機能の白質アトラスが構築されている (Thiebaut de Schotten et al., 2020)。 | 132例の直接検証（Salvalaggio et al., 2020）では、**間接構造 Disconnectome は言語記憶を除く全ドメインで行動障害を予測（R² = 0.16–0.58）**し、直接病変情報と同等の予測力を示した一方、**間接機能離断（LNM 類似手法）は右視野欠損（R² = 0.38）を除き予測力が極めて低く（R² = 0.01–0.18）、直接 rs-fMRI の代替にはならない**ことが示された (Salvalaggio et al., 2020)。個体固有の可塑性・残存生理状態は反映できない。 | **極めて高い（間接法）**（日常臨床 CT/MRI から算出可能で、Web ツールによる個別予測も実装が進む） (Talozzi et al., 2023) |
 
+<figure class="diagram-figure" aria-label="図1：計測モダリティの相補マップと結合性3層（SC・FC・EC）・神経振動通信モデル">
+  <figcaption class="diagram-title">図1. 計測モダリティの時空間・臨床実装マップ（左）と結合性3層・神経振動通信アーキテクチャ（右）</figcaption>
+  <svg viewBox="0 0 840 448" role="img" aria-labelledby="hub-fig1-title">
+    <title id="hub-fig1-title">左パネルにEEG・MEG・rs-fMRI・構造Disconnectomeの時間解像度と空間/深部解像度の相補関係を示し、右パネルに構造結合(SC)・機能結合(FC)・実効結合(EC)の3層および周波数帯域別の通信方向性とθ-γ位相振幅結合(PAC)を示す模式図。</title>
+    <defs>
+      <marker id="f1-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#1b4d3e"/>
+      </marker>
+      <marker id="f1-arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#b84a39"/>
+      </marker>
+      <marker id="f1-arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#4f6cb0"/>
+      </marker>
+    </defs>
+    <!-- Canvas -->
+    <rect x="0" y="0" width="840" height="448" rx="10" fill="#fbfdfb"/>
+
+    <!-- LEFT PANEL: Modality Spatiotemporal Map -->
+    <rect x="16" y="16" width="406" height="416" rx="10" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.3"/>
+    <text x="219" y="39" font-size="12" font-weight="700" fill="#1b4d3e" text-anchor="middle">A. 計測モダリティの相補マップ（時空間解像度 × 対策）</text>
+
+    <!-- Plot axes -->
+    <line x1="64" y1="306" x2="398" y2="306" stroke="#64748b" stroke-width="1.6"/>
+    <line x1="64" y1="306" x2="64" y2="62" stroke="#64748b" stroke-width="1.6"/>
+    <!-- Grid lines -->
+    <line x1="64" y1="224" x2="398" y2="224" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="64" y1="142" x2="398" y2="142" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="176" y1="62" x2="176" y2="306" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="288" y1="62" x2="288" y2="306" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Axis Labels -->
+    <text x="230" y="338" font-size="10.2" font-weight="700" fill="#334155" text-anchor="middle">時間解像度（神経動態の追跡性）</text>
+    <text x="112" y="321" font-size="9.2" fill="#1b4d3e" font-weight="600" text-anchor="middle">ミリ秒（ms）</text>
+    <text x="232" y="321" font-size="9.2" fill="#4f6cb0" font-weight="600" text-anchor="middle">秒（s / BOLD）</text>
+    <text x="344" y="321" font-size="9.2" fill="#92400e" font-weight="600" text-anchor="middle">静的構造</text>
+    <text x="38" y="186" font-size="10.2" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 38 186)">空間解像度・深部構造の描出能</text>
+    <text x="58" y="76" font-size="8.8" fill="#64748b" text-anchor="end">高</text>
+    <text x="58" y="298" font-size="8.8" fill="#64748b" text-anchor="end">低</text>
+
+    <!-- Modality Bubbles -->
+    <!-- MEG -->
+    <rect x="78" y="138" width="118" height="62" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="137" y="157" font-size="11.2" font-weight="700" fill="#5b21b6" text-anchor="middle">MEG（脳磁図）</text>
+    <text x="137" y="172" font-size="9" fill="#475569" text-anchor="middle">高周波 β/γ・信号源精密</text>
+    <text x="137" y="187" font-size="8.6" font-weight="600" fill="#6d28d9" text-anchor="middle">漏洩対策：oAEC / wPLI</text>
+
+    <!-- EEG -->
+    <rect x="78" y="220" width="124" height="72" rx="12" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="2"/>
+    <text x="140" y="239" font-size="11.2" font-weight="700" fill="#1b4d3e" text-anchor="middle">EEG（脳波）</text>
+    <text x="140" y="254" font-size="9" fill="#475569" text-anchor="middle">ベッドサイド・ICU・BCI</text>
+    <text x="140" y="269" font-size="8.6" font-weight="600" fill="#1b4d3e" text-anchor="middle">体積伝導対策：</text>
+    <text x="140" y="282" font-size="8.6" font-weight="600" fill="#1b4d3e" text-anchor="middle">imCoh / PLI / wPLI</text>
+
+    <!-- rs-fMRI -->
+    <rect x="192" y="74" width="114" height="68" rx="12" fill="#eef2ff" stroke="#4f6cb0" stroke-width="2"/>
+    <text x="249" y="93" font-size="11.2" font-weight="700" fill="#314b85" text-anchor="middle">rs-fMRI</text>
+    <text x="249" y="108" font-size="9" fill="#475569" text-anchor="middle">全脳大規模網・皮質下</text>
+    <text x="249" y="122" font-size="8.6" font-weight="600" fill="#b84a39" text-anchor="middle">注意：血行動態遅延</text>
+    <text x="249" y="134" font-size="8.4" fill="#64748b" text-anchor="middle">（亜急性期 30%）</text>
+
+    <!-- DTI / Disconnectome -->
+    <rect x="302" y="150" width="106" height="76" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="355" y="169" font-size="10.4" font-weight="700" fill="#92400e" text-anchor="middle">Disconnectome</text>
+    <text x="355" y="183" font-size="9.2" font-weight="600" fill="#b45309" text-anchor="middle">/ DTI</text>
+    <text x="355" y="198" font-size="8.6" fill="#475569" text-anchor="middle">臨床CT/MRIから</text>
+    <text x="355" y="211" font-size="8.6" fill="#475569" text-anchor="middle">白質離断を推定</text>
+
+    <!-- Complementarity summary box -->
+    <rect x="30" y="352" width="378" height="68" rx="7" fill="#f8faf9" stroke="#dfe8e3" stroke-width="1"/>
+    <text x="42" y="370" font-size="9.8" font-weight="700" fill="#1b4d3e">相補的使い分けの原則（Siegel 2016a; Salvalaggio 2020）：</text>
+    <text x="42" y="387" font-size="9" fill="#475569">・運動/視覚：病変局在・構造 Disconnectome の予測力が高い</text>
+    <text x="42" y="402" font-size="9" fill="#475569">・記憶/注意：直接 FC（rs-fMRI / EEG・MEG）が不可欠</text>
+    <text x="42" y="415" font-size="8.6" fill="#9a3426">※間接機能離断（LNM類似）は直接 rs-fMRI の代替にならない</text>
+
+    <!-- RIGHT PANEL TOP: SC / FC / EC 3-Layer Stack -->
+    <rect x="436" y="16" width="388" height="196" rx="10" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.3"/>
+    <text x="630" y="39" font-size="12" font-weight="700" fill="#1b4d3e" text-anchor="middle">B. 結合性の3層構造（SC・FC・EC）</text>
+
+    <!-- Layer 1: SC -->
+    <rect x="452" y="52" width="356" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="466" y="70" font-size="10.8" font-weight="700" fill="#92400e">1. 構造結合（SC）</text>
+    <text x="466" y="86" font-size="9" fill="#475569">白質軸索の物理配線（DTI / Disconnectome）</text>
+    <!-- Mini undirected graph icon -->
+    <circle cx="748" cy="74" r="6" fill="#d97706"/>
+    <line x1="756" y1="74" x2="782" y2="74" stroke="#92400e" stroke-width="3"/>
+    <circle cx="790" cy="74" r="6" fill="#d97706"/>
+
+    <!-- Layer 2: FC -->
+    <rect x="452" y="104" width="356" height="44" rx="8" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.5"/>
+    <text x="466" y="122" font-size="10.8" font-weight="700" fill="#314b85">2. 機能結合（FC：無向）</text>
+    <text x="466" y="138" font-size="9" fill="#475569">時系列の統計的同期（r / imCoh / wPLI / oAEC）</text>
+    <circle cx="748" cy="126" r="6" fill="#4f6cb0"/>
+    <line x1="756" y1="126" x2="782" y2="126" stroke="#314b85" stroke-width="2.2" stroke-dasharray="4 2"/>
+    <circle cx="790" cy="126" r="6" fill="#4f6cb0"/>
+
+    <!-- Layer 3: EC -->
+    <rect x="452" y="156" width="356" height="44" rx="8" fill="#fcebe8" stroke="#b84a39" stroke-width="1.5"/>
+    <text x="466" y="174" font-size="10.8" font-weight="700" fill="#9a3426">3. 実効結合（EC：有向・因果）</text>
+    <text x="466" y="190" font-size="9" fill="#475569">方向性のある影響（DCM / Granger / PSI）</text>
+    <circle cx="748" cy="178" r="6" fill="#b84a39"/>
+    <line x1="756" y1="178" x2="780" y2="178" stroke="#9a3426" stroke-width="2.2" marker-end="url(#f1-arrow-coral)"/>
+    <circle cx="790" cy="178" r="6" fill="#b84a39"/>
+
+    <!-- RIGHT PANEL BOTTOM: Neural Oscillations & Theta-Gamma PAC -->
+    <rect x="436" y="224" width="388" height="208" rx="10" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.3"/>
+    <text x="630" y="247" font-size="12" font-weight="700" fill="#1b4d3e" text-anchor="middle">C. 神経振動通信（CTC）と θ–γ PAC 符号化</text>
+
+    <!-- Top-down / Bottom-up directional schematic -->
+    <rect x="454" y="260" width="96" height="42" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="502" y="278" font-size="9.8" font-weight="700" fill="#1e293b" text-anchor="middle">低次感覚野</text>
+    <text x="502" y="293" font-size="8.6" fill="#64748b" text-anchor="middle">入力・局所演算</text>
+
+    <rect x="710" y="260" width="96" height="42" rx="8" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="1.5"/>
+    <text x="758" y="278" font-size="9.8" font-weight="700" fill="#1b4d3e" text-anchor="middle">高次連合野</text>
+    <text x="758" y="293" font-size="8.6" fill="#2d6a56" text-anchor="middle">制御・予測</text>
+
+    <!-- Bottom-up gamma arrow -->
+    <path d="M 554 271 L 704 271" fill="none" stroke="#b84a39" stroke-width="2.4" marker-end="url(#f1-arrow-coral)"/>
+    <text x="630" y="266" font-size="9.2" font-weight="700" fill="#9a3426" text-anchor="middle">γ (30–90 Hz)：ボトムアップ伝達 →</text>
+    <!-- Top-down alpha/beta arrow -->
+    <path d="M 706 293 L 556 293" fill="none" stroke="#1b4d3e" stroke-width="2.4" marker-end="url(#f1-arrow-green)"/>
+    <text x="630" y="309" font-size="9.2" font-weight="700" fill="#1b4d3e" text-anchor="middle">← α–β (8–20 Hz)：トップダウン制御</text>
+
+    <!-- Theta-Gamma PAC Waveform Box -->
+    <rect x="454" y="322" width="352" height="96" rx="8" fill="#f8faf9" stroke="#dfe8e3" stroke-width="1"/>
+    <text x="466" y="339" font-size="9.8" font-weight="700" fill="#314b85">θ–γ 位相振幅結合（PAC）：多項目の順序保持（WM・記憶）</text>
+    <!-- Slow Theta wave (2 cycles) -->
+    <path d="M 472 374 Q 512 342, 552 374 T 632 374 T 712 374 T 792 374" fill="none" stroke="#4f6cb0" stroke-width="2.5"/>
+    <!-- Nested Gamma bursts on Theta peaks -->
+    <path d="M 492 362 L 496 350 L 500 364 L 504 348 L 508 363 L 512 347 L 516 363 L 520 349 L 524 363 L 528 352 L 532 362" fill="none" stroke="#b84a39" stroke-width="1.8"/>
+    <path d="M 652 362 L 656 350 L 660 364 L 664 348 L 668 363 L 672 347 L 676 363 L 680 349 L 684 363 L 688 352 L 692 362" fill="none" stroke="#b84a39" stroke-width="1.8"/>
+    <text x="512" y="405" font-size="8.8" fill="#314b85" text-anchor="middle">θ位相 (4–8 Hz)：広域同期</text>
+    <text x="672" y="405" font-size="8.8" fill="#9a3426" text-anchor="middle">γバースト：局所項目表象</text>
+  </svg>
+  <p class="diagram-caption"><strong>図1の要点：</strong>構造結合（SC）・機能結合（FC）・実効結合（EC）は異なる数理的階層をなし (Friston, 2011; Bastos & Schoffelen, 2015)、EEG/MEG（ミリ秒単位の振動同期と体積伝導対策 imCoh/PLI/wPLI/oAEC）(Nolte et al., 2004; Stam et al., 2007; Vinck et al., 2011; Hipp et al., 2012)、rs-fMRI（全脳空間構造と血行動態遅延への留意）(Veldsman et al., 2015; Siegel et al., 2016b)、および構造 Disconnectome（臨床画像からの白質離断推定）(Thiebaut de Schotten et al., 2020; Salvalaggio et al., 2020) は相補的に機能する。神経通信では γ帯域がボトムアップ、α–β帯域がトップダウンを担い、θ–γ 位相振幅結合（PAC）が広域制御と局所演算を統合する (Fries, 2015; Canolty & Knight, 2010; Lisman & Jensen, 2013)。</p>
+</figure>
+
 ### 3.3 EEG/MEG の周波数帯域・振動結合とグラフ理論
 
 神経集団間の情報伝達は、単に解剖学的に接続しているだけでなく、**神経振動の位相同期によってシナプス入力の受容窓を動的に一致させる機構（Communication through Coherence: CTC）**によって選択的に制御されている (Fries, 2015)。
@@ -385,6 +541,165 @@ references:
 ヒト大脳皮質は、安静時機能結合のクラスタリング解析（n=1,000）により、感覚運動系のような局所的トポグラフィをもつネットワークと、前頭–頭頂–側頭連合野にまたがる並列・交互配置型の大規模連合ネットワーク群に組織化される (Yeo et al., 2011)。また、認知・情動制御の破綻を理解する上で、**サリエンスネットワーク（SN）が外部志向の実行系（FPN/CEN）と内部志向のデフォルトモードネットワーク（DMN）の切り替え（switching）を仲介する「トリプルネットワークモデル」**が広く適用されている (Menon, 2011)。
 
 ### 4.1 主要大規模脳ネットワークの整理表
+
+<figure class="diagram-figure" aria-label="図2：大規模脳ネットワーク（トリプルネットワーク SN–FPN–DMN、注意・言語・視床皮質系）と白質ボトルネックの統合シェーマ">
+  <figcaption class="diagram-title">図2. 大規模脳ネットワークの空間配置（外側面・内側面）とトリプルネットワーク切替・戦略的梗塞部位の統合モデル</figcaption>
+  <svg viewBox="0 0 840 460" role="img" aria-labelledby="hub-fig2-title">
+    <title id="hub-fig2-title">左パネルに大脳外側面および内側面の主要大規模ネットワーク（DAN・VAN・FPN・DMN・SN・言語背側/腹側路・視床）と白質路を示し、右パネルにサリエンスネットワーク（SN）によるFPNとDMNの切替モデルおよびMeta VCI Mapの戦略的梗塞部位を示す模式図。</title>
+    <defs>
+      <marker id="f2-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#d97706"/>
+      </marker>
+      <marker id="f2-arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <!-- Background -->
+    <rect x="0" y="0" width="840" height="460" rx="10" fill="#fbfdfb"/>
+
+    <!-- LEFT PANEL: Lateral & Medial Brain Views -->
+    <rect x="16" y="16" width="496" height="354" rx="10" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.3"/>
+    <text x="264" y="38" font-size="12.2" font-weight="700" fill="#1b4d3e" text-anchor="middle">大脳皮質ネットワークと白質連絡路の全体配置（外側面＋内側/深部）</text>
+
+    <!-- Lateral Silhouette (Left Hemisphere: Frontal left, Occipital right) -->
+    <text x="34" y="58" font-size="10.2" font-weight="700" fill="#475569">外側面（DAN / VAN / FPN / 言語二重経路）</text>
+    <path d="M 52 140 C 50 96, 86 68, 152 64 C 220 60, 294 64, 344 82 C 392 99, 418 134, 412 168 C 406 196, 374 206, 336 206 C 300 206, 266 218, 224 220 C 186 222, 160 210, 148 190 C 118 194, 78 192, 60 174 C 52 164, 52 152, 52 140 Z" fill="#f2f6f4" stroke="#8da299" stroke-width="2"/>
+    <!-- Sylvian fissure & Central sulcus -->
+    <path d="M 150 186 Q 214 162 288 154" fill="none" stroke="#cbd5d0" stroke-width="1.8"/>
+    <path d="M 228 63 Q 214 108 202 146" fill="none" stroke="#cbd5d0" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- White matter tracts on lateral view -->
+    <!-- SLF / FPN-DAN dorsal tract -->
+    <path d="M 122 106 Q 216 74 316 102" fill="none" stroke="#1b4d3e" stroke-width="3.8" stroke-linecap="round"/>
+    <!-- Arcuate Fasciculus (Language dorsal) -->
+    <path d="M 142 146 Q 224 106 300 156" fill="none" stroke="#6d28d9" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- IFOF / ILF (Ventral stream) -->
+    <path d="M 128 168 Q 248 202 368 170" fill="none" stroke="#4f6cb0" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Cortical Nodes (Lateral) -->
+    <rect x="80" y="96" width="68" height="28" rx="14" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.8"/>
+    <text x="114" y="114" font-size="10" font-weight="700" fill="#314b85" text-anchor="middle">DLPFC</text>
+
+    <rect x="166" y="76" width="52" height="26" rx="13" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="1.8"/>
+    <text x="192" y="93" font-size="10" font-weight="700" fill="#1b4d3e" text-anchor="middle">FEF</text>
+
+    <rect x="292" y="84" width="76" height="28" rx="14" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="1.8"/>
+    <text x="330" y="102" font-size="9.8" font-weight="700" fill="#1b4d3e" text-anchor="middle">IPS / PPC</text>
+
+    <rect x="108" y="138" width="62" height="28" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+    <text x="139" y="156" font-size="9.8" font-weight="700" fill="#5b21b6" text-anchor="middle">IFG/Broca</text>
+
+    <rect x="266" y="140" width="74" height="28" rx="14" fill="#fcebe8" stroke="#b84a39" stroke-width="1.8"/>
+    <text x="303" y="158" font-size="9.8" font-weight="700" fill="#9a3426" text-anchor="middle">TPJ / Spt</text>
+
+    <!-- Tract labels -->
+    <rect x="228" y="78" width="54" height="17" rx="8" fill="#ffffff" stroke="#1b4d3e" stroke-width="1"/>
+    <text x="255" y="90" font-size="8.8" font-weight="700" fill="#1b4d3e" text-anchor="middle">SLF I/II</text>
+    <rect x="206" y="118" width="60" height="17" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1"/>
+    <text x="236" y="130" font-size="8.8" font-weight="700" fill="#5b21b6" text-anchor="middle">AF / SLF III</text>
+    <rect x="218" y="182" width="66" height="17" rx="8" fill="#ffffff" stroke="#4f6cb0" stroke-width="1"/>
+    <text x="251" y="194" font-size="8.8" font-weight="700" fill="#314b85" text-anchor="middle">IFOF / ILF</text>
+
+    <!-- Right-side note inside lateral box -->
+    <text x="424" y="102" font-size="9.2" font-weight="700" fill="#1b4d3e">DAN・FPN</text>
+    <text x="424" y="115" font-size="8.6" fill="#475569">背側路 (SLF)</text>
+    <text x="424" y="142" font-size="9.2" font-weight="700" fill="#5b21b6">言語背側/VAN</text>
+    <text x="424" y="155" font-size="8.6" fill="#475569">AF・SLF III</text>
+    <text x="424" y="182" font-size="9.2" font-weight="700" fill="#314b85">腹側意味路</text>
+    <text x="424" y="195" font-size="8.6" fill="#475569">IFOF・ILF</text>
+
+    <!-- Divider -->
+    <line x1="30" y1="234" x2="498" y2="234" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <!-- Medial / Subcortical Schematic -->
+    <text x="34" y="253" font-size="10.2" font-weight="700" fill="#475569">内側面・深部構造（DMN / SN / 視床–皮質ハブ・帯状束）</text>
+    <!-- Simplified medial brain outline -->
+    <path d="M 62 326 C 62 284, 108 264, 196 264 C 282 264, 344 282, 354 316 C 360 338, 336 354, 294 352 C 254 350, 212 346, 166 348 C 118 350, 62 350, 62 326 Z" fill="#f2f6f4" stroke="#8da299" stroke-width="1.8"/>
+    <!-- Cingulum bundle -->
+    <path d="M 106 314 Q 204 274 300 306" fill="none" stroke="#d97706" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- Thalamocortical radiations -->
+    <line x1="204" y1="328" x2="118" y2="314" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <line x1="204" y1="328" x2="196" y2="290" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <line x1="204" y1="328" x2="296" y2="308" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <!-- Medial Nodes -->
+    <rect x="76" y="302" width="58" height="26" rx="13" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.8"/>
+    <text x="105" y="319" font-size="9.8" font-weight="700" fill="#314b85" text-anchor="middle">mPFC</text>
+
+    <rect x="164" y="274" width="66" height="26" rx="13" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="197" y="291" font-size="9.6" font-weight="700" fill="#92400e" text-anchor="middle">dACC / AI</text>
+
+    <rect x="266" y="294" width="72" height="26" rx="13" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.8"/>
+    <text x="302" y="311" font-size="9.5" font-weight="700" fill="#314b85" text-anchor="middle">PCC/楔前部</text>
+
+    <rect x="174" y="318" width="62" height="26" rx="13" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+    <text x="205" y="335" font-size="9.8" font-weight="700" fill="#0f766e" text-anchor="middle">視床ハブ</text>
+
+    <rect x="246" y="328" width="60" height="22" rx="11" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.4"/>
+    <text x="276" y="343" font-size="9.2" font-weight="700" fill="#314b85" text-anchor="middle">海馬</text>
+
+    <!-- Medial right annotations -->
+    <text x="372" y="284" font-size="9.4" font-weight="700" fill="#92400e">帯状束（Cingulum）</text>
+    <text x="372" y="297" font-size="8.6" fill="#475569">SN・DMN の前後連絡</text>
+    <text x="372" y="319" font-size="9.4" font-weight="700" fill="#314b85">DMN 中核障害</text>
+    <text x="372" y="332" font-size="8.6" fill="#475569">PSCI で最も一貫して低下</text>
+    <text x="372" y="352" font-size="9.4" font-weight="700" fill="#0f766e">視床–皮質放線</text>
+
+    <!-- RIGHT PANEL: Triple Network Model + Strategic Infarcts -->
+    <rect x="526" y="16" width="298" height="214" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="675" y="38" font-size="11.8" font-weight="700" fill="#92400e" text-anchor="middle">トリプルネットワーク切替モデル</text>
+    <!-- SN Top -->
+    <rect x="605" y="52" width="140" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="675" y="70" font-size="10.8" font-weight="700" fill="#92400e" text-anchor="middle">SN（サリエンス網）</text>
+    <text x="675" y="86" font-size="9" fill="#b45309" text-anchor="middle">前部島 (AI)・dACC：切替ハブ</text>
+    <!-- FPN Bottom Left -->
+    <rect x="542" y="144" width="124" height="50" rx="10" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="2"/>
+    <text x="604" y="164" font-size="10.5" font-weight="700" fill="#1b4d3e" text-anchor="middle">FPN / CEN</text>
+    <text x="604" y="178" font-size="8.8" fill="#2d6a56" text-anchor="middle">外的課題・実行制御</text>
+    <text x="604" y="190" font-size="8.5" fill="#475569" text-anchor="middle">DLPFC・PPC</text>
+    <!-- DMN Bottom Right -->
+    <rect x="684" y="144" width="124" height="50" rx="10" fill="#eef2ff" stroke="#4f6cb0" stroke-width="2"/>
+    <text x="746" y="164" font-size="10.5" font-weight="700" fill="#314b85" text-anchor="middle">DMN</text>
+    <text x="746" y="178" font-size="8.8" fill="#4f6cb0" text-anchor="middle">内的思考・記憶想起</text>
+    <text x="746" y="190" font-size="8.5" fill="#475569" text-anchor="middle">mPFC・PCC・海馬</text>
+    <!-- Switch arrows -->
+    <path d="M 642 98 L 610 140" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#f2-arrow-amber)"/>
+    <path d="M 708 98 L 740 140" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#f2-arrow-amber)"/>
+    <text x="602" y="121" font-size="8.8" font-weight="700" fill="#1b4d3e" text-anchor="middle">起動</text>
+    <text x="748" y="121" font-size="8.8" font-weight="700" fill="#9a3426" text-anchor="middle">抑制</text>
+    <!-- Antagonism bar -->
+    <line x1="668" y1="169" x2="682" y2="169" stroke="#64748b" stroke-width="1.8" stroke-dasharray="2 2"/>
+    <text x="675" y="216" font-size="9.2" fill="#475569" text-anchor="middle">SN 障害 → 切替不全・アパシー・課題時 DMN 抑制失敗</text>
+
+    <!-- RIGHT BOTTOM: Strategic Infarct Locations (Meta VCI Map) -->
+    <rect x="526" y="242" width="298" height="128" rx="10" fill="#fffaf9" stroke="#f0c4bc" stroke-width="1.5"/>
+    <text x="675" y="264" font-size="11.2" font-weight="700" fill="#9a3426" text-anchor="middle">PSCI 戦略的梗塞部位（OR &gt; 20）</text>
+    <text x="675" y="280" font-size="9.2" fill="#64748b" text-anchor="middle">Meta VCI Map（12コホート n=2,950）</text>
+    <rect x="540" y="290" width="84" height="66" rx="7" fill="#ffffff" stroke="#f0c4bc" stroke-width="1.2"/>
+    <text x="582" y="308" font-size="10" font-weight="700" fill="#9a3426" text-anchor="middle">左前頭側頭</text>
+    <text x="582" y="324" font-size="8.5" fill="#475569" text-anchor="middle">言語路・FPN</text>
+    <text x="582" y="338" font-size="8.5" fill="#475569" text-anchor="middle">AF / IFOF</text>
+    <text x="582" y="350" font-size="8.2" fill="#9a3426" text-anchor="middle">失語・遂行</text>
+
+    <rect x="633" y="290" width="84" height="66" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+    <text x="675" y="308" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">左視床</text>
+    <text x="675" y="324" font-size="8.5" fill="#475569" text-anchor="middle">視床–皮質ハブ</text>
+    <text x="675" y="338" font-size="8.5" fill="#475569" text-anchor="middle">前/上視床放線</text>
+    <text x="675" y="350" font-size="8.2" fill="#0f766e" text-anchor="middle">多領域障害</text>
+
+    <rect x="726" y="290" width="84" height="66" rx="7" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="768" y="308" font-size="10" font-weight="700" fill="#314b85" text-anchor="middle">右頭頂葉</text>
+    <text x="768" y="324" font-size="8.5" fill="#475569" text-anchor="middle">DAN / VAN</text>
+    <text x="768" y="338" font-size="8.5" fill="#475569" text-anchor="middle">SLF II / III</text>
+    <text x="768" y="350" font-size="8.2" fill="#314b85" text-anchor="middle">USN・視空間</text>
+
+    <!-- Bottom Legend -->
+    <rect x="16" y="382" width="808" height="64" rx="8" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.2"/>
+    <text x="30" y="402" font-size="10.2" font-weight="700" fill="#1e293b">ハブ障害（Connector Hub Lesion）の原則：</text>
+    <text x="30" y="420" font-size="9.5" fill="#475569">単一モジュール内のハブ損傷に比べ、複数ネットワークを橋渡しする<tspan font-weight="700" fill="#9a3426">コネクターハブ・白質ボトルネック（SLF・AF・IFOF・帯状束・視床放線）</tspan>の離断は、</text>
+    <text x="30" y="435" font-size="9.5" fill="#475569">非病変側半球に及ぶ全脳モジュール性の破綻と重度かつ多領域の PSCI を引き起こす。</text>
+  </svg>
+  <p class="diagram-caption"><strong>図2の要点：</strong>大脳皮質は並列する大規模ネットワーク群に組織化され (Yeo et al., 2011)、サリエンスネットワーク（SN）が実行系（FPN/CEN）とデフォルトモードネットワーク（DMN）の動的切替を担う (Menon, 2011)。PSCI における戦略的梗塞部位（左前頭側頭葉・左視床・右頭頂葉、voxel-wise OR &gt; 20）はいずれも長連合線維・視床放線が収束するハブ領域に一致し (Weaver et al., 2021; Thiebaut de Schotten et al., 2020)、コネクターハブの離断が全脳モジュール性低下と多領域障害を招く (Gratton et al., 2012; Warren et al., 2014; Sagues et al., 2025)。</p>
+</figure>
 
 | ネットワーク | 主要な皮質・皮質下ノード | 主要白質路（Disconnectome 軸） | 代表的 EEG/MEG 振動・結合特徴 | 脳卒中障害時の代表的高次脳機能像 |
 |---|---|---|---|---|
@@ -450,6 +765,152 @@ references:
    - 極めて重要な点として、この**モジュール性の回復は言語・空間記憶・注意といった高次認知ドメインの回復と有意に相関した一方、運動・視覚回復とは相関しなかった** (Siegel et al., 2018)。すなわち、高次脳機能の回復には局所代償以上に「大規模ネットワーク間の機能的分離と統合の再確立」が本質的である。
 3. **PSCI における DMN 破綻と非病変側結合変化の二面性**：
    - PSCI の安静時 fMRI 研究 23件を統合した系統的レビュー（Sagues et al., 2025）では、PSCI 群で最も一貫して結合低下がみられたのは **mPFC、下前頭回、前・後帯状皮質、楔前部、海馬**であり、中心的に障害されるネットワークは **DMN** であった (Sagues et al., 2025)。一方、非病変側領域における結合増加は代償性変化と不適応（maladaptive）変化の双方を含みうるため (Sagues et al., 2025; Dubovik et al., 2012)、結合の「増減」を画一的に善悪判定せず、行動回復との縦断対応で解釈する必要がある。
+
+<figure class="diagram-figure" aria-label="図3：脳卒中後の大規模ネットワーク動態（健常脳・亜急性期破綻・回復期再確立の3段階モデル）">
+  <figcaption class="diagram-title">図3. 脳卒中後の大規模ネットワーク動態：亜急性期の破綻（IHFC低下・分離喪失）から回復期のモジュール性再確立へ</figcaption>
+  <svg viewBox="0 0 840 426" role="img" aria-labelledby="hub-fig3-title">
+    <title id="hub-fig3-title">健常脳、脳卒中亜急性期、回復期〜慢性期における半球間機能結合（IHFC）、半球内ネットワーク分離（DAN–DMN逆相関）、および全脳モジュール性（Q）の経時変化を示す模式図。</title>
+    <defs>
+      <marker id="f3-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#1b4d3e"/>
+      </marker>
+      <marker id="f3-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <!-- Canvas -->
+    <rect x="0" y="0" width="840" height="426" rx="10" fill="#fbfdfb"/>
+    <!-- Stage 1: Healthy Brain -->
+    <rect x="16" y="18" width="252" height="306" rx="10" fill="#ffffff" stroke="#b7d5c8" stroke-width="1.5"/>
+    <rect x="16" y="18" width="252" height="34" rx="10" fill="#e4f2ec"/>
+    <rect x="16" y="40" width="252" height="12" fill="#e4f2ec"/>
+    <text x="142" y="40" font-size="12" font-weight="700" fill="#1b4d3e" text-anchor="middle">A. 健常脳（正常な統合と分離）</text>
+    <!-- Hemispheres Stage 1 -->
+    <ellipse cx="96" cy="148" rx="52" ry="74" fill="#f2f6f4" stroke="#8da299" stroke-width="1.6"/>
+    <ellipse cx="188" cy="148" rx="52" ry="74" fill="#f2f6f4" stroke="#8da299" stroke-width="1.6"/>
+    <text x="96" y="88" font-size="9.5" font-weight="600" fill="#64748b" text-anchor="middle">左半球</text>
+    <text x="188" y="88" font-size="9.5" font-weight="600" fill="#64748b" text-anchor="middle">右半球</text>
+    <!-- Nodes Stage 1 -->
+    <circle cx="96" cy="118" r="18" fill="#dcfce7" stroke="#1b4d3e" stroke-width="2"/>
+    <text x="96" y="122" font-size="10" font-weight="700" fill="#1b4d3e" text-anchor="middle">DAN</text>
+    <circle cx="188" cy="118" r="18" fill="#dcfce7" stroke="#1b4d3e" stroke-width="2"/>
+    <text x="188" y="122" font-size="10" font-weight="700" fill="#1b4d3e" text-anchor="middle">DAN</text>
+    <circle cx="96" cy="184" r="18" fill="#eef2ff" stroke="#4f6cb0" stroke-width="2"/>
+    <text x="96" y="188" font-size="10" font-weight="700" fill="#314b85" text-anchor="middle">DMN</text>
+    <circle cx="188" cy="184" r="18" fill="#eef2ff" stroke="#4f6cb0" stroke-width="2"/>
+    <text x="188" y="188" font-size="10" font-weight="700" fill="#314b85" text-anchor="middle">DMN</text>
+    <!-- Strong IHFC -->
+    <line x1="116" y1="118" x2="168" y2="118" stroke="#1b4d3e" stroke-width="3.5"/>
+    <line x1="116" y1="184" x2="168" y2="184" stroke="#4f6cb0" stroke-width="3.5"/>
+    <rect x="122" y="142" width="40" height="17" rx="8" fill="#ffffff" stroke="#b7d5c8" stroke-width="1"/>
+    <text x="142" y="154" font-size="9" font-weight="700" fill="#1b4d3e" text-anchor="middle">IHFC 高</text>
+    <!-- Clear Intrahemispheric Segregation -->
+    <line x1="96" y1="138" x2="96" y2="164" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2 3"/>
+    <line x1="188" y1="138" x2="188" y2="164" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2 3"/>
+    <text x="58" y="154" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">分離</text>
+    <text x="226" y="154" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">分離</text>
+    <!-- Stage 1 summary -->
+    <rect x="28" y="238" width="228" height="74" rx="7" fill="#f8faf9" stroke="#dfe8e3" stroke-width="1"/>
+    <text x="38" y="255" font-size="10" font-weight="700" fill="#1b4d3e">・半球間統合（IHFC）：強固</text>
+    <text x="38" y="272" font-size="10" font-weight="700" fill="#314b85">・半球内分離：維持（DAN ⊥ DMN）</text>
+    <text x="38" y="289" font-size="10" fill="#475569">・全脳モジュール性 Q：高値安定</text>
+    <text x="38" y="304" font-size="9.3" fill="#64748b">　多様な神経状態レパートリーを保持</text>
+
+    <!-- Transition Arrow 1 -> 2 -->
+    <line x1="272" y1="168" x2="290" y2="168" stroke="#b84a39" stroke-width="2.2" marker-end="url(#f3-arrow-muted)"/>
+
+    <!-- Stage 2: Subacute Stroke -->
+    <rect x="294" y="18" width="252" height="306" rx="10" fill="#ffffff" stroke="#f0c4bc" stroke-width="1.5"/>
+    <rect x="294" y="18" width="252" height="34" rx="10" fill="#fcebe8"/>
+    <rect x="294" y="40" width="252" height="12" fill="#fcebe8"/>
+    <text x="420" y="40" font-size="12" font-weight="700" fill="#9a3426" text-anchor="middle">B. 亜急性期（2週：Diaschisis 破綻）</text>
+    <!-- Hemispheres Stage 2 -->
+    <ellipse cx="374" cy="148" rx="52" ry="74" fill="#f2f6f4" stroke="#8da299" stroke-width="1.6"/>
+    <ellipse cx="466" cy="148" rx="52" ry="74" fill="#fdf4f2" stroke="#d98a7c" stroke-width="1.6"/>
+    <!-- Focal lesion + White matter disconnection -->
+    <path d="M 484 134 C 504 132, 514 148, 508 164 C 502 178, 484 176, 476 164 C 470 152, 474 136, 484 134 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.88"/>
+    <text x="492" y="156" font-size="8.8" font-weight="700" fill="#7f1d1d" text-anchor="middle">病変＋</text>
+    <text x="492" y="166" font-size="8.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">SDC</text>
+    <!-- Nodes Stage 2 -->
+    <circle cx="374" cy="118" r="18" fill="#dcfce7" stroke="#1b4d3e" stroke-width="1.8"/>
+    <text x="374" y="122" font-size="10" font-weight="700" fill="#1b4d3e" text-anchor="middle">DAN</text>
+    <circle cx="460" cy="118" r="18" fill="#f1f5f9" stroke="#9a3426" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <text x="460" y="122" font-size="10" font-weight="700" fill="#9a3426" text-anchor="middle">DAN</text>
+    <circle cx="374" cy="184" r="18" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.8"/>
+    <text x="374" y="188" font-size="10" font-weight="700" fill="#314b85" text-anchor="middle">DMN</text>
+    <circle cx="460" cy="184" r="18" fill="#f1f5f9" stroke="#9a3426" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <text x="460" y="188" font-size="10" font-weight="700" fill="#9a3426" text-anchor="middle">DMN</text>
+    <!-- Disrupted IHFC -->
+    <line x1="394" y1="118" x2="440" y2="118" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="394" y1="184" x2="440" y2="184" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="394" y="142" width="48" height="17" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="418" y="154" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">IHFC 低下</text>
+    <!-- Loss of Segregation (Abnormal positive correlation) -->
+    <line x1="374" y1="138" x2="374" y2="164" stroke="#d97706" stroke-width="3.2"/>
+    <line x1="460" y1="138" x2="460" y2="164" stroke="#d97706" stroke-width="3.2"/>
+    <text x="342" y="154" font-size="8.6" font-weight="700" fill="#b45309" text-anchor="middle">異常</text>
+    <text x="342" y="164" font-size="8.6" font-weight="700" fill="#b45309" text-anchor="middle">混線</text>
+    <!-- Stage 2 summary -->
+    <rect x="306" y="238" width="228" height="74" rx="7" fill="#fffaf9" stroke="#f0c4bc" stroke-width="1"/>
+    <text x="316" y="255" font-size="10" font-weight="700" fill="#9a3426">・IHFC 著明低下（白質離断 SDC 主導）</text>
+    <text x="316" y="272" font-size="10" font-weight="700" fill="#b45309">・半球内分離喪失（DAN–DMN 正相関）</text>
+    <text x="316" y="289" font-size="10" fill="#475569">・モジュール性 Q 著明低下（n=107）</text>
+    <text x="316" y="304" font-size="9.3" fill="#64748b">　多領域の低次元認知障害が顕在化</text>
+
+    <!-- Transition Arrow 2 -> 3 -->
+    <line x1="550" y1="168" x2="568" y2="168" stroke="#1b4d3e" stroke-width="2.2" marker-end="url(#f3-arrow-green)"/>
+
+    <!-- Stage 3: Recovery / Chronic -->
+    <rect x="572" y="18" width="252" height="306" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+    <rect x="572" y="18" width="252" height="34" rx="10" fill="#ecfdf5"/>
+    <rect x="572" y="40" width="252" height="12" fill="#ecfdf5"/>
+    <text x="698" y="40" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">C. 回復期〜慢性期（3か月〜1年）</text>
+    <!-- Hemispheres Stage 3 -->
+    <ellipse cx="652" cy="148" rx="52" ry="74" fill="#f2f6f4" stroke="#8da299" stroke-width="1.6"/>
+    <ellipse cx="744" cy="148" rx="52" ry="74" fill="#f2f6f4" stroke="#8da299" stroke-width="1.6"/>
+    <!-- Residual scar -->
+    <ellipse cx="772" cy="152" rx="12" ry="15" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="772" y="155" font-size="7.8" fill="#64748b" text-anchor="middle">瘢痕</text>
+    <!-- Nodes Stage 3 -->
+    <circle cx="652" cy="118" r="18" fill="#dcfce7" stroke="#1b4d3e" stroke-width="2"/>
+    <text x="652" y="122" font-size="10" font-weight="700" fill="#1b4d3e" text-anchor="middle">DAN</text>
+    <circle cx="738" cy="118" r="18" fill="#dcfce7" stroke="#0f766e" stroke-width="2"/>
+    <text x="738" y="122" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">DAN</text>
+    <circle cx="652" cy="184" r="18" fill="#eef2ff" stroke="#4f6cb0" stroke-width="2"/>
+    <text x="652" y="188" font-size="10" font-weight="700" fill="#314b85" text-anchor="middle">DMN</text>
+    <circle cx="738" cy="184" r="18" fill="#eef2ff" stroke="#4f6cb0" stroke-width="2"/>
+    <text x="738" y="188" font-size="10" font-weight="700" fill="#314b85" text-anchor="middle">DMN</text>
+    <!-- Partial Re-establishment of IHFC -->
+    <line x1="672" y1="118" x2="718" y2="118" stroke="#0f766e" stroke-width="3"/>
+    <line x1="672" y1="184" x2="718" y2="184" stroke="#4f6cb0" stroke-width="2.6"/>
+    <rect x="670" y="142" width="52" height="17" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.1"/>
+    <text x="696" y="154" font-size="8.8" font-weight="700" fill="#0f766e" text-anchor="middle">IHFC 回復</text>
+    <!-- Re-segregation -->
+    <line x1="652" y1="138" x2="652" y2="164" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2 3"/>
+    <line x1="738" y1="138" x2="738" y2="164" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2 3"/>
+    <text x="617" y="154" font-size="8.8" font-weight="600" fill="#0f766e" text-anchor="middle">再分離</text>
+    <!-- Stage 3 summary -->
+    <rect x="584" y="238" width="228" height="74" rx="7" fill="#f7fcfb" stroke="#99f6e4" stroke-width="1"/>
+    <text x="594" y="255" font-size="10" font-weight="700" fill="#0f766e">・モジュール性 Q の部分再確立</text>
+    <text x="594" y="272" font-size="10" font-weight="700" fill="#1b4d3e">・言語・空間記憶・注意の回復と相関</text>
+    <text x="594" y="289" font-size="10" fill="#475569">　（※運動・視覚回復とは非相関）</text>
+    <text x="594" y="304" font-size="9.3" fill="#64748b">・iTBS/BCI・訓練で可塑的再編成を促進</text>
+
+    <!-- Bottom Modulating Factors Strip -->
+    <rect x="16" y="338" width="808" height="74" rx="8" fill="#ffffff" stroke="#dfe8e3" stroke-width="1.2"/>
+    <text x="30" y="357" font-size="10.8" font-weight="700" fill="#1b4d3e">回復軌道を分ける修飾因子と介入ターゲット（セクション 5〜6）</text>
+    <rect x="30" y="366" width="246" height="36" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+    <text x="40" y="381" font-size="9.5" font-weight="700" fill="#991b1b">構造上限：コネクターハブ・脳梁離断</text>
+    <text x="40" y="395" font-size="8.8" fill="#475569">重度 SDC では自然回復が制限→補償設計</text>
+    <rect x="290" y="366" width="254" height="36" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+    <text x="300" y="381" font-size="9.5" font-weight="700" fill="#92400e">早期 NIBS（iTBS 等）によるプライミング</text>
+    <text x="300" y="395" font-size="8.8" fill="#475569">亜急性期のネットワーク劣化・diaschisis を軽減</text>
+    <rect x="558" y="366" width="252" height="36" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+    <text x="568" y="381" font-size="9.5" font-weight="700" fill="#065f46">課題指向型訓練・BCI 振動同期学習</text>
+    <text x="568" y="395" font-size="8.8" fill="#475569">同側半球内 α/β・M1–PM 結合増強と機能改善</text>
+  </svg>
+  <p class="diagram-caption"><strong>図3の要点：</strong>脳卒中亜急性期には、白質構造離断（SDC）を契機として<strong>半球間機能結合（IHFC）の低下</strong>と<strong>半球内分離の喪失（例：DAN–DMN 異常正相関）</strong>が連動して生じ、全脳モジュール性 Q が低下する (Siegel et al., 2016a; Griffis et al., 2019; Corbetta et al., 2018)。3か月〜1年にかけてのモジュール性再確立は、運動・視覚ではなく<strong>言語・空間記憶・注意といった高次認知機能の回復と特異的に相関する</strong> (Siegel et al., 2018)。また、早期 iTBS や集中的訓練・BCI はネットワーク劣化の抑制や同側半球内結合の可塑的増強と関連する (Volz et al., 2016; Wu et al., 2015; Pichiorri et al., 2015; Biasiucci et al., 2018)。</p>
+</figure>
 
 ### 5.2 EEG/MEG・画像コネクティビティのバイオマーカーとしての可能性と限界
 
