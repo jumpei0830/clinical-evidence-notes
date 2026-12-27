@@ -552,6 +552,193 @@ USN の臨床像は、損傷・離断された解剖学的ノードと白質連�
 
 - **サブタイプ間の重複と共通ハブ**：Chechlacz et al. (2010) が示したように、自己中心性無視と物体中心性無視は皮質レベルで前後方向に解離する一方、**頭頂間溝（IPS）と TPJ**、および **SLF・IFOF・ILF などの長連合線維**の障害は双方のサブタイプに共通して関与する (Chechlacz et al., 2010)。また、Demeyere & Gillebert (2019) の急性期脳卒中連続 366例（OCS Broken Hearts Test）では、無視陽性例の **50% が自己中心性単独、25% が物体中心性単独**であり、両者の明確な二重解離が実臨床コホートでも確認されている (Demeyere & Gillebert, 2019)。
 
+<figure class="diagram-figure" aria-label="図2：USNの4軸サブタイプにおける行動パターンと臨床評価所見の図示例">
+  <figcaption class="diagram-title">図2. USN の4軸サブタイプ：行動課題・臨床場面での具体的な現れ方（図示例）</figcaption>
+  <svg viewBox="0 0 840 546" role="img" aria-labelledby="fig2-subtype-title">
+    <title id="fig2-subtype-title">半側空間無視の4軸サブタイプ（参照枠・処理段階・空間領域・非空間性注意）の具体的な行動パターンと評価所見を示す模式図。</title>
+    <defs>
+      <marker id="sub-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#b84a39"/>
+      </marker>
+      <marker id="sub-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#1b4d3e"/>
+      </marker>
+    </defs>
+    <!-- Canvas -->
+    <rect x="0" y="0" width="840" height="546" rx="10" fill="#fbfdfb"/>
+    <text x="420" y="25" font-size="12.5" font-weight="700" fill="#1b4d3e" text-anchor="middle">単一の「左無視」ではなく4軸で解離する行動表現型（評価・ADL観察の着眼点）</text>
+    <!-- =========================================================
+         PANEL 1: Reference Frame (Egocentric vs Allocentric)
+         ========================================================= -->
+    <rect x="16" y="38" width="396" height="240" rx="10" fill="#ffffff" stroke="#d6e4dd" stroke-width="1.4"/>
+    <rect x="16" y="38" width="396" height="30" rx="10" fill="#e8f3ee"/>
+    <rect x="16" y="56" width="396" height="12" fill="#e8f3ee"/>
+    <text x="30" y="58" font-size="11.5" font-weight="700" fill="#1b4d3e">① 参照枠：自己中心性 vs 物体中心性（欠け円判別課題の例）</text>
+    <!-- Sub-box 1A: Egocentric -->
+    <rect x="28" y="78" width="178" height="132" rx="8" fill="#fafcfb" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="117" y="94" font-size="10.2" font-weight="700" fill="#9a3426" text-anchor="middle">自己中心性（Egocentric）</text>
+    <!-- Left neglected half tint -->
+    <rect x="34" y="100" width="82" height="84" rx="4" fill="#fde8e4" opacity="0.85"/>
+    <line x1="117" y1="100" x2="117" y2="186" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="75" y="114" font-size="8.6" font-weight="700" fill="#b84a39" text-anchor="middle">左空間を見落とし</text>
+    <!-- Circles in left half (unmarked) -->
+    <circle cx="56" cy="134" r="9" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M 92 126 A 9 9 0 1 0 92 142" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="64" cy="164" r="9" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M 100 156 A 9 9 0 1 1 100 172" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Circles in right half (correctly marked complete circles) -->
+    <circle cx="140" cy="130" r="9" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M 134 130 L 139 135 L 147 124" fill="none" stroke="#1b4d3e" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 172 122 A 9 9 0 1 0 172 138" fill="none" stroke="#334155" stroke-width="2"/>
+    <circle cx="176" cy="162" r="9" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M 170 162 L 175 167 L 183 156" fill="none" stroke="#1b4d3e" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 140 154 A 9 9 0 1 1 140 170" fill="none" stroke="#334155" stroke-width="2"/>
+    <text x="117" y="201" font-size="8.8" fill="#475569" text-anchor="middle">用紙・身体正中の左側を丸ごと脱落</text>
+    <!-- Sub-box 1B: Allocentric -->
+    <rect x="220" y="78" width="180" height="132" rx="8" fill="#fafcfb" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="310" y="94" font-size="10.2" font-weight="700" fill="#314b85" text-anchor="middle">物体中心性（Allocentric）</text>
+    <line x1="310" y1="100" x2="310" y2="186" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="310" y="114" font-size="8.6" font-weight="700" fill="#4f6cb0" text-anchor="middle">左右問わず「左欠け円」を誤抹消</text>
+    <!-- Left-gapped circle on left side -> mistakenly marked X -->
+    <path d="M 244 126 A 9 9 0 1 1 244 142" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M 242 127 L 256 141 M 256 127 L 242 141" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+    <!-- Complete circle on left side -> correctly marked -->
+    <circle cx="286" cy="134" r="9" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M 280 134 L 285 139 L 293 128" fill="none" stroke="#1b4d3e" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Right-gapped circle on left side -> correctly ignored -->
+    <path d="M 264 156 A 9 9 0 1 0 264 172" fill="none" stroke="#334155" stroke-width="2"/>
+    <!-- Complete circle on right side -> correctly marked -->
+    <circle cx="336" cy="132" r="9" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M 330 132 L 335 137 L 343 126" fill="none" stroke="#1b4d3e" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Left-gapped circle on right side -> mistakenly marked X -->
+    <path d="M 366 154 A 9 9 0 1 1 366 170" fill="none" stroke="#334155" stroke-width="2"/>
+    <path d="M 364 155 L 378 169 M 378 155 L 364 169" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+    <!-- Right-gapped circle on right side -> ignored -->
+    <path d="M 336 156 A 9 9 0 1 0 336 172" fill="none" stroke="#334155" stroke-width="2"/>
+    <text x="310" y="201" font-size="8.8" fill="#475569" text-anchor="middle">個々の物体の左半分を無視（×誤反応）</text>
+    <!-- Footer neuro link -->
+    <text x="28" y="232" font-size="9.3" fill="#1b4d3e" font-weight="600">主な神経基盤：</text>
+    <text x="28" y="248" font-size="9.1" fill="#475569">・自己中心性：右 SMG・SLF II/III 離断・DAN IHFC 低下</text>
+    <text x="28" y="263" font-size="9.1" fill="#475569">・物体中心性：右 AG・後部 STS/MTG・腹側路（IFOF/ILF）</text>
+    <!-- =========================================================
+         PANEL 2: Processing Stage (Perceptual vs Premotor/Aiming)
+         ========================================================= -->
+    <rect x="428" y="38" width="396" height="240" rx="10" fill="#ffffff" stroke="#d6e4dd" stroke-width="1.4"/>
+    <rect x="428" y="38" width="396" height="30" rx="10" fill="#e8f3ee"/>
+    <rect x="428" y="56" width="396" height="12" fill="#e8f3ee"/>
+    <text x="442" y="58" font-size="11.5" font-weight="700" fill="#1b4d3e">② 処理段階：知覚・注意性 vs 探索・運動企図性（Aiming）</text>
+    <!-- Sub-box 2A: Perceptual ("Where") -->
+    <rect x="440" y="78" width="372" height="62" rx="8" fill="#fafcfb" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="452" y="95" font-size="10" font-weight="700" fill="#9a3426">知覚・注意性（"Where"）：視覚判断のみでも左側を過小評価</text>
+    <!-- Horizontal line bisection / Landmark schematic -->
+    <line x1="468" y1="118" x2="668" y2="118" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="568" y1="108" x2="568" y2="128" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="568" y="137" font-size="8.2" fill="#64748b" text-anchor="middle">真の中心</text>
+    <line x1="606" y1="106" x2="606" y2="130" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="614" y="137" font-size="8.5" font-weight="700" fill="#dc2626">右偏位</text>
+    <text x="686" y="114" font-size="9" fill="#475569">Landmark 課題や</text>
+    <text x="686" y="128" font-size="9" fill="#475569">模写・読字で顕著</text>
+    <!-- Sub-box 2B: Premotor ("Aiming" / Directional hypokinesia) -->
+    <rect x="440" y="148" width="372" height="64" rx="8" fill="#fafcfb" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="452" y="165" font-size="10" font-weight="700" fill="#334155">探索・運動企図性（"Aiming" / 方向性寡動）：左向き運動の開始遅延</text>
+    <!-- Target on left, hand in center, right target -->
+    <circle cx="476" cy="190" r="10" fill="#fef2f2" stroke="#b84a39" stroke-width="1.8"/>
+    <text x="476" y="193" font-size="8.5" font-weight="700" fill="#b84a39" text-anchor="middle">左目標</text>
+    <rect x="548" y="179" width="48" height="22" rx="11" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="1.6"/>
+    <text x="572" y="193" font-size="9" font-weight="700" fill="#1b4d3e" text-anchor="middle">右手</text>
+    <circle cx="662" cy="190" r="10" fill="#e4f2ec" stroke="#1b4d3e" stroke-width="1.8"/>
+    <text x="662" y="193" font-size="8.5" font-weight="700" fill="#1b4d3e" text-anchor="middle">右目標</text>
+    <!-- Slow/delayed leftward arrow -->
+    <line x1="544" y1="190" x2="492" y2="190" stroke="#b84a39" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#sub-arrow-red)"/>
+    <text x="518" y="182" font-size="8.2" font-weight="700" fill="#b84a39" text-anchor="middle">遅延・低下</text>
+    <!-- Smooth rightward arrow -->
+    <line x1="600" y1="190" x2="646" y2="190" stroke="#1b4d3e" stroke-width="2.2" marker-end="url(#sub-arrow-green)"/>
+    <text x="623" y="182" font-size="8.2" font-weight="700" fill="#1b4d3e" text-anchor="middle">円滑</text>
+    <text x="686" y="186" font-size="8.8" fill="#475569">非麻痺側上肢でも</text>
+    <text x="686" y="200" font-size="8.8" fill="#475569">左方向到達のみ遅延</text>
+    <!-- Footer neuro link -->
+    <text x="440" y="232" font-size="9.3" fill="#1b4d3e" font-weight="600">主な神経基盤と介入の分岐：</text>
+    <text x="440" y="248" font-size="9.1" fill="#475569">・知覚性：右 IPL・TPJ・後頭側頭路 → 視覚探索・手がかり提示</text>
+    <text x="440" y="263" font-size="9.1" fill="#475569">・運動企図性：右 DLPFC・前頭線条体路 → プリズム適応（PA）反応良好例が多い</text>
+    <!-- =========================================================
+         PANEL 3: Spatial Domain (Personal / Peripersonal / Extrapersonal)
+         ========================================================= -->
+    <rect x="16" y="292" width="396" height="240" rx="10" fill="#ffffff" stroke="#d6e4dd" stroke-width="1.4"/>
+    <rect x="16" y="292" width="396" height="30" rx="10" fill="#e8f3ee"/>
+    <rect x="16" y="310" width="396" height="12" fill="#e8f3ee"/>
+    <text x="30" y="312" font-size="11.5" font-weight="700" fill="#1b4d3e">③ 空間領域：身体・近位・遠位空間の二重解離</text>
+    <!-- Concentric top-down spatial zones -->
+    <!-- Extrapersonal outer arc (left half shaded indigo) -->
+    <path d="M 52 464 A 126 116 0 0 1 178 348 L 178 464 Z" fill="#eef2ff" stroke="#4f6cb0" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M 178 348 A 126 116 0 0 1 304 464 L 178 464 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Peripersonal middle arc (left half shaded amber) -->
+    <path d="M 96 464 A 82 76 0 0 1 178 388 L 178 464 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <path d="M 178 388 A 82 76 0 0 1 260 464 L 178 464 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <!-- Personal innermost (head/shoulders top-down) -->
+    <ellipse cx="178" cy="456" rx="34" ry="18" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M 178 438 A 34 18 0 0 0 144 456 A 34 18 0 0 0 178 474 Z" fill="#fde2dd" stroke="#b84a39" stroke-width="1.5"/>
+    <circle cx="178" cy="454" r="11" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <path d="M 178 443 A 11 11 0 0 0 178 465 Z" fill="#fca5a5"/>
+    <text x="178" y="458" font-size="8" font-weight="700" fill="#1e293b" text-anchor="middle">本人</text>
+    <!-- Zone labels on left arcs -->
+    <text x="86" y="376" font-size="9.5" font-weight="700" fill="#314b85">遠位空間</text>
+    <text x="116" y="416" font-size="9.2" font-weight="700" fill="#92400e">近位空間</text>
+    <text x="148" y="486" font-size="8.8" font-weight="700" fill="#9a3426" text-anchor="middle">身体空間</text>
+    <!-- Right-side clinical examples for Panel 3 -->
+    <g>
+      <rect x="274" y="336" width="128" height="44" rx="6" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+      <text x="282" y="351" font-size="9.3" font-weight="700" fill="#314b85">遠位（到達圏外）</text>
+      <text x="282" y="365" font-size="8.5" fill="#475569">廊下左壁への衝突</text>
+      <text x="282" y="376" font-size="8.5" fill="#475569">遠位レーザー課題</text>
+    </g>
+    <g>
+      <rect x="274" y="388" width="128" height="44" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+      <text x="282" y="403" font-size="9.3" font-weight="700" fill="#92400e">近位（上肢到達圏）</text>
+      <text x="282" y="417" font-size="8.5" fill="#475569">机上 BIT・食事トレー</text>
+      <text x="282" y="428" font-size="8.5" fill="#475569">左側の食べ残し</text>
+    </g>
+    <g>
+      <rect x="274" y="440" width="128" height="44" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+      <text x="282" y="455" font-size="9.3" font-weight="700" fill="#9a3426">身体（Personal）</text>
+      <text x="282" y="469" font-size="8.5" fill="#475569">左側の整容・髭剃り</text>
+      <text x="282" y="480" font-size="8.5" fill="#475569">更衣漏れ（Comb等）</text>
+    </g>
+    <text x="28" y="505" font-size="9.1" fill="#475569">・3領域は独立に障害されうる（机上近位が正常でも遠位・身体で顕在化）</text>
+    <text x="28" y="520" font-size="9.1" fill="#1b4d3e" font-weight="600">・評価の鍵：机上検査（近位）＋ CBS による生活場面（身体・遠位）の併用</text>
+    <!-- =========================================================
+         PANEL 4: Attention Component (Non-spatial attention & Dual-task)
+         ========================================================= -->
+    <rect x="428" y="292" width="396" height="240" rx="10" fill="#ffffff" stroke="#d6e4dd" stroke-width="1.4"/>
+    <rect x="428" y="292" width="396" height="30" rx="10" fill="#e8f3ee"/>
+    <rect x="428" y="310" width="396" height="12" fill="#e8f3ee"/>
+    <text x="442" y="312" font-size="11.5" font-weight="700" fill="#1b4d3e">④ 注意成分：非空間性注意（覚醒・二重課題での顕在化）</text>
+    <!-- Conceptual bar chart of Left-space detection under load -->
+    <text x="444" y="342" font-size="9.5" font-weight="700" fill="#334155">左空間ターゲット検出率の変動イメージ（慢性期・潜在性無視の例）</text>
+    <!-- Bar 1: Single task -->
+    <text x="444" y="366" font-size="9.2" font-weight="600" fill="#1b4d3e">単一課題（静かな机上）</text>
+    <rect x="576" y="354" width="224" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="576" y="354" width="188" height="18" rx="4" fill="#1b4d3e"/>
+    <text x="770" y="367" font-size="8.8" font-weight="700" fill="#1b4d3e">高（代償）</text>
+    <!-- Bar 2: Dual task / fatigue -->
+    <text x="444" y="400" font-size="9.2" font-weight="600" fill="#9a3426">二重課題・覚醒低下時</text>
+    <rect x="576" y="388" width="224" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="576" y="388" width="66" height="18" rx="4" fill="#dc2626"/>
+    <text x="648" y="401" font-size="8.8" font-weight="700" fill="#991b1b">急落（左見落とし急増）</text>
+    <!-- Bar 3: Phasic alerting -->
+    <text x="444" y="434" font-size="9.2" font-weight="600" fill="#0f766e">警告音直後（Phasic）</text>
+    <rect x="576" y="422" width="224" height="18" rx="4" fill="#f1f5f9"/>
+    <rect x="576" y="422" width="150" height="18" rx="4" fill="#0f766e"/>
+    <text x="732" y="435" font-size="8.8" font-weight="700" fill="#0f766e">一時改善</text>
+    <!-- Clinical note box -->
+    <rect x="442" y="454" width="368" height="68" rx="8" fill="#f8faf9" stroke="#d6e4dd" stroke-width="1"/>
+    <text x="452" y="472" font-size="9.3" font-weight="700" fill="#1b4d3e">非空間性注意障害（持続覚醒・処理速度・空間作業記憶）の意義：</text>
+    <text x="452" y="488" font-size="9" fill="#475569">・右前頭–頭頂–島皮質・脳幹ノルアドレナリン系の障害が空間バイアスを増幅</text>
+    <text x="452" y="503" font-size="9" fill="#475569">・机上正常例でも二重課題（会話＋歩行・車椅子操作等）で左無視が再出現</text>
+    <text x="452" y="517" font-size="9" fill="#475569">・空間作業記憶低下により「すでに探索した右側を何度も再訪」する現象も生じる</text>
+  </svg>
+  <p class="diagram-caption"><strong>図2の要点：</strong>USN は①参照枠（自己中心性 vs 物体中心性）、②処理段階（知覚・注意性 vs 探索・運動企図性）、③空間領域（身体・近位・遠位）、④注意成分（非空間性注意・二重課題負荷）の 4軸で臨床的に解離する (Ota et al., 2001; Husain & Rorden, 2003; Committeri et al., 2007; Verdon et al., 2010; Chechlacz et al., 2010; Bonato, 2012; Goedert et al., 2014; Demeyere & Gillebert, 2019)。</p>
+</figure>
+
 ---
 
 ## 4. モダリティ別コネクティビティ所見（構造・fMRI・EEG/MEG）
@@ -571,10 +758,10 @@ USN の重症度と慢性化を最も一貫して説明する解剖学的基盤�
 - **重症度依存的な白質結合の役割（健側半球の代償をめぐる統合モデル）**：
   - 従来、健側（左）半球は「過剰抑制（maladaptive）」なのか「代償（compensatory）」なのか議論が続いてきた。Kaufmann et al. (2024) は USN 患者 54例の DTI コネクトメトリー解析により、**初期重症度と残存白質結合の交互作用**を実証した。すなわち、**軽症 USN では病側（右）半球内の残存白質結合のみで良好な回復が得られる一方、中等度〜重症 USN の良好な回復には健側（左）半球内および半球間の白質結合が不可欠**であり、健側半球の代償的役割は初期重症度と残存構造結合に依存することが示された (Kaufmann et al., 2024)。
 
-<figure class="diagram-figure" aria-label="図2：水平断シェーマによる半球間機能結合（IHFC）不均衡と脳梁経路（膝部・体部 vs 膨大部・大鉗子）の臨床的役割">
-  <figcaption class="diagram-title">図2. 水平断（Axial）で見る半球間機能結合（IHFC）破綻と脳梁離断・治療反応性の関係</figcaption>
-  <svg viewBox="0 0 840 436" role="img" aria-labelledby="fig2-svg-title">
-    <title id="fig2-svg-title">脳水平断シェーマ。左半球（健側）と右半球（病側）における右VAN直接損傷、右DANの遠隔機能低下（Diaschisis）、左DANの相対的過活動、および脳梁膝部・体部（PA反応性）と脳梁膨大部・大鉗子（IHFC破綻・慢性化・cTBS反応性）の位置関係を示す。</title>
+<figure class="diagram-figure" aria-label="図3：水平断シェーマによる半球間機能結合（IHFC）不均衡と脳梁経路（膝部・体部 vs 膨大部・大鉗子）の臨床的役割">
+  <figcaption class="diagram-title">図3. 水平断（Axial）で見る半球間機能結合（IHFC）破綻と脳梁離断・治療反応性の関係</figcaption>
+  <svg viewBox="0 0 840 436" role="img" aria-labelledby="fig3-svg-title">
+    <title id="fig3-svg-title">脳水平断シェーマ。左半球（健側）と右半球（病側）における右VAN直接損傷、右DANの遠隔機能低下（Diaschisis）、左DANの相対的過活動、および脳梁膝部・体部（PA反応性）と脳梁膨大部・大鉗子（IHFC破綻・慢性化・cTBS反応性）の位置関係を示す。</title>
     <defs>
       <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 1 2 L 8 5 L 1 8 z" fill="#b84a39"/>
@@ -691,7 +878,7 @@ USN の重症度と慢性化を最も一貫して説明する解剖学的基盤�
     <text x="704" y="386" font-size="10.5" fill="#1e293b"><tspan font-weight="700" fill="#5b21b6">膨大部</tspan>（IHFC・慢性化）</text>
     <text x="34" y="410" font-size="9.8" fill="#64748b">※本図は神経学的視点（左が左半球、右が右半球）で描画。臨床 MRI（放射線学的視点）読影時は左右反転に留意。</text>
   </svg>
-  <p class="diagram-caption"><strong>図2の要点：</strong>右 VAN 損傷により構造的に無傷な右 DAN が遠隔機能低下（Diaschisis）に陥ると、左右 IPS 間の<strong>半球間機能結合（IHFC）</strong>が破綻する (He et al., 2007; Carter et al., 2010)。さらに<strong>脳梁膨大部・大鉗子</strong>の離断は慢性化と cTBS 反応性を左右し、<strong>脳梁膝部・体部</strong>の保存は PA 反応性に関連する (Lunven et al., 2015; Lunven et al., 2019; Nyffeler et al., 2019; Kaufmann et al., 2024)。</p>
+  <p class="diagram-caption"><strong>図3の要点：</strong>右 VAN 損傷により構造的に無傷な右 DAN が遠隔機能低下（Diaschisis）に陥ると、左右 IPS 間の<strong>半球間機能結合（IHFC）</strong>が破綻する (He et al., 2007; Carter et al., 2010)。さらに<strong>脳梁膨大部・大鉗子</strong>の離断は慢性化と cTBS 反応性を左右し、<strong>脳梁膝部・体部</strong>の保存は PA 反応性に関連する (Lunven et al., 2015; Lunven et al., 2019; Nyffeler et al., 2019; Kaufmann et al., 2024)。</p>
 </figure>
 
 ### 4.2 機能結合（rs-fMRI）
