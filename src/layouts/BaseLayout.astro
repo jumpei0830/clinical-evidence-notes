@@ -16,6 +16,7 @@ const {
 
 const pageTitle = title ? `${title} | ${SITE_CONFIG.name}` : `${SITE_CONFIG.name} — ${SITE_CONFIG.subtitle}`;
 const isHome = currentPath === '/' || currentPath === '';
+const isGuidelines = currentPath.startsWith('/guidelines');
 const isPolicy = currentPath.startsWith('/policy');
 ---
 
@@ -63,6 +64,13 @@ const isPolicy = currentPath.startsWith('/policy');
             記事一覧
           </a>
           <a
+            href="/guidelines"
+            class="site-nav-link"
+            aria-current={isGuidelines ? 'page' : undefined}
+          >
+            ガイドライン分類
+          </a>
+          <a
             href="/policy"
             class="site-nav-link"
             aria-current={isPolicy ? 'page' : undefined}
@@ -88,6 +96,7 @@ const isPolicy = currentPath.startsWith('/policy');
           </div>
           <ul class="site-footer-links">
             <li><a href="/">記事一覧</a></li>
+            <li><a href="/guidelines">ガイドライン分類</a></li>
             <li><a href="/policy#editorial-policy">編集方針</a></li>
             <li><a href="/policy#copyright-policy">著作権配慮</a></li>
             <li><a href="/policy#medical-disclaimer">医療免責事項</a></li>
