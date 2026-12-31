@@ -1,0 +1,1193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/guidelines.css';
+import {
+  REHAB_GUIDELINES,
+  TIER_DEFINITIONS,
+  EVIDENCE_DEFINITIONS,
+  DOMAIN_ORDER,
+} from '../data/rehab-guidelines';
+
+const totalCount = REHAB_GUIDELINES.length;
+const uniqueGuidelines = new Set(
+  REHAB_GUIDELINES.map((d) => `${d.country_or_org}||${d.guideline_name}||${d.year}`)
+).size;
+const uniqueDomains = new Set(REHAB_GUIDELINES.map((d) => d.domain)).size;
+const otCount = REHAB_GUIDELINES.filter((d) => d.is_ot_specific).length;
+const otRatio = Math.round((otCount / totalCount) * 100);
+const jpCount = REHAB_GUIDELINES.filter((d) => d.region === '国内').length;
+const intlCount = totalCount - jpCount;
+const t1Count = REHAB_GUIDELINES.filter((d) => d.unified_tier === 'T1').length;
+const t4Count = REHAB_GUIDELINES.filter((d) => d.unified_tier === 'T4').length;
+
+const domainCounts = new Map<string, number>();
+const interventionCounts = new Map<string, number>();
+const gradingFamilyCounts = new Map<string, number>();
+
+for (const item of REHAB_GUIDELINES) {
+  domainCounts.set(item.domain, (domainCounts.get(item.domain) ?? 0) + 1);
+  interventionCounts.set(
+    item.intervention_group,
+    (interventionCounts.get(item.intervention_group) ?? 0) + 1
+  );
+  gradingFamilyCounts.set(
+    item.grading_family,
+    (gradingFamilyCounts.get(item.grading_family) ?? 0) + 1
+  );
+}
+
+const sortedDomains = Array.from(domainCounts.entries()).sort((a, b) => {
+  const ia = DOMAIN_ORDER.indexOf(a[0]);
+  const ib = DOMAIN_ORDER.indexOf(b[0]);
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+
+const sortedInterventions = Array.from(interventionCounts.entries()).sort(
+  (a, b) => b[1] - a[1]
+);
+const sortedGradingFamilies = Array.from(gradingFamilyCounts.entries()).sort(
+  (a, b) => b[1] - a[1]
+);
+
+const serializedPayload = JSON.stringify({
+  items: REHAB_GUIDELINES,
+  tiers: TIER_DEFINITIONS,
+  evidences: EVIDENCE_DEFINITIONS,
+  domainOrder: DOMAIN_ORDER,
+}).replace(/<\//g, '<\\/');
+---
+
+<BaseLayout
+  title="全疾患リハビリテーション・作業療法ガイドライン分類"
+  description="国内外100本以上のリハビリテーション・作業療法診療ガイドラインを網羅し、推奨グレード（T1〜T4）とエビデンスレベル（5段階）を基準に横断分類・検索できる臨床リファレンス。"
+  currentPath="/guidelines"
+>
+  <div class="gl-page">
+    <section class="hero-section">
+      <div class="container">
+        <div class="gl-hero-head">
+          <div class="hero-inner">
+            <p class="hero-eyebrow">Global &amp; Japan Guideline Atlas</p>
+            <h1 class="hero-title">全疾患リハビリテーション・作業療法ガイドライン分類</h1>
+            <p class="hero-description">
+              国内外の主要診療ガイドラインから抽出したリハビリテーション全般および作業療法（OT）の推奨を、原典の推奨グレード・エビデンスレベルをそのまま保持したうえで、統一推奨ティア（T1–T4）× 統一エビデンス確実性（5段階）で横断分類しています。
+            </p>
+          </div>
+          <div class="gl-hero-actions">
+            <button
+              type="button"
+              id="gl-toggle-method"
+              class="gl-btn"
+              aria-expanded="false"
+              aria-controls="gl-method-panel"
+            >
+              評価体系の統一基準
+            </button>
+            <button type="button" id="gl-export-csv" class="gl-btn gl-btn-primary">
+              CSVダウンロード
+            </button>
+          </div>
+        </div>
+
+        <div class="gl-kpi-grid" aria-label="収録データ概要">
+          <div class="gl-kpi">
+            <div class="gl-kpi-label">収録推奨レコード</div>
+            <div class="gl-kpi-value">{totalCount}件</div>
+            <div class="gl-kpi-sub">最優先確立 T1：{t1Count}件</div>
+          </div>
+          <div class="gl-kpi">
+            <div class="gl-kpi-label">網羅ガイドライン</div>
+            <div class="gl-kpi-value">{uniqueGuidelines}本</div>
+            <div class="gl-kpi-sub">国内 {jpCount}件 ／ 海外 {intlCount}件</div>
+          </div>
+          <div class="gl-kpi">
+            <div class="gl-kpi-label">対象疾患・領域</div>
+            <div class="gl-kpi-value">{uniqueDomains}領域</div>
+            <div class="gl-kpi-sub">急性期〜生活期を横断網羅</div>
+          </div>
+          <div class="gl-kpi">
+            <div class="gl-kpi-label">作業療法 (OT) 関連</div>
+            <div class="gl-kpi-value">{otCount}件</div>
+            <div class="gl-kpi-sub">全体の {otRatio}%（JAOT/AOTA含む）</div>
+          </div>
+          <div class="gl-kpi">
+            <div class="gl-kpi-label">非推奨・禁忌 (T4)</div>
+            <div class="gl-kpi-value">{t4Count}件</div>
+            <div class="gl-kpi-sub">低価値医療の回避指針</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container gl-main-body">
+      <!-- Methodology Crosswalk Panel -->
+      <section id="gl-method-panel" class="gl-panel" hidden>
+        <div class="gl-panel-head">
+          <h2 class="gl-panel-title">異なるガイドライン評価体系の横断マッピング基準（クロスウォーク）</h2>
+          <p class="gl-panel-hint">原典表記を改変せず保持しつつ横断比較するための統一基準</p>
+        </div>
+        <div class="gl-table-scroll">
+          <table class="gl-crosswalk">
+            <thead>
+              <tr>
+                <th>統一推奨ティア</th>
+                <th>GRADE / Minds</th>
+                <th>JCS / AHA・ACC / ESC</th>
+                <th>脳卒中GL / リンパ浮腫GL</th>
+                <th>NICE 体系</th>
+                <th>AOTA / APTA / 他</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="gl-badge gl-tier-T1">T1 最優先・確立</span><br />
+                  <small>強い推奨 × 高〜中エビデンス</small>
+                </td>
+                <td>強い推奨 (1 / Strong) × 確実性 A(高)〜B(中)</td>
+                <td>Class I / COR 1 × LOE A または B</td>
+                <td>推奨度A × エビデンス高〜中</td>
+                <td>Offer（根拠評価が High〜Moderate と確認）</td>
+                <td>AOTA Grade A (Strong) / APTA Grade A / Traffic Light Green</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="gl-badge gl-tier-T2">T2 臨床標準・合意</span><br />
+                  <small>強い推奨 × 低/合意/非明示</small>
+                </td>
+                <td>強い推奨 (1 / Strong) × C(低)〜D(極低)・GPS</td>
+                <td>Class I × LOE C (専門家合意・LD/EO)</td>
+                <td>推奨度A × エビデンス低／個別記号非明示</td>
+                <td>Offer（本文中に個別GRADE記号の明記なし）</td>
+                <td>強い推奨だが根拠低〜専門家合意 / ISBI合意</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="gl-badge gl-tier-T3">T3 条件付き・提案</span><br />
+                  <small>弱い推奨・考慮・選択肢</small>
+                </td>
+                <td>弱い推奨・提案 (2 / Conditional / Weak)</td>
+                <td>Class IIa / IIb (COR 2a / 2b)</td>
+                <td>推奨度B / C / C1</td>
+                <td>Consider（条件付き推奨）</td>
+                <td>AOTA Grade B〜C / APTA Grade B〜C / Traffic Light Yellow</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="gl-badge gl-tier-T4">T4 非推奨・禁忌/不足</span><br />
+                  <small>実施しない推奨・有害・I</small>
+                </td>
+                <td>実施しないことを推奨 (Against / 推奨なし)</td>
+                <td>Class III (No Benefit / Harm)</td>
+                <td>推奨度D / E / C2</td>
+                <td>Do not offer / Do not routinely offer</td>
+                <td>AOTA Grade D・I / APTA Against / Traffic Light Red</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Interactive 4x5 Classification Matrix -->
+      <section class="gl-panel" aria-label="推奨グレードとエビデンスレベルの分類マトリクス">
+        <div class="gl-panel-head">
+          <h2 class="gl-panel-title">推奨グレード × エビデンスレベル 分類マトリクス</h2>
+          <p class="gl-panel-hint">任意のセル・行（推奨ティア）・列（エビデンス）をクリックして絞り込み（再クリックで解除）</p>
+        </div>
+        <div class="gl-table-scroll">
+          <table class="gl-matrix" id="gl-matrix"></table>
+        </div>
+      </section>
+
+      <!-- Multi-axis Search & Filters -->
+      <section class="gl-panel" aria-label="検索と多軸絞り込み">
+        <div class="gl-filter-top">
+          <div class="gl-search-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="gl-search"
+              class="gl-search-input"
+              placeholder="疾患名・ガイドライン名・介入法（例：心不全、ICU、CI療法、嚥下、NICE、Class I）で横断検索..."
+              aria-label="ガイドライン推奨をキーワード検索"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="gl-search-clear"
+              class="search-clear-btn"
+              aria-label="検索キーワードをクリア"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="gl-seg-group" role="group" aria-label="対象種別">
+            <button type="button" class="gl-seg-btn is-active" data-filter-ot="all">すべて</button>
+            <button type="button" class="gl-seg-btn" data-filter-ot="general">リハビリ全般</button>
+            <button type="button" class="gl-seg-btn" data-filter-ot="ot">作業療法 (OT)</button>
+          </div>
+
+          <div class="gl-seg-group" role="group" aria-label="国内外">
+            <button type="button" class="gl-seg-btn is-active" data-filter-region="all">国内外すべて</button>
+            <button type="button" class="gl-seg-btn" data-filter-region="国内">国内</button>
+            <button type="button" class="gl-seg-btn" data-filter-region="海外">海外</button>
+          </div>
+        </div>
+
+        <div class="gl-select-grid">
+          <div class="gl-field">
+            <label for="gl-domain">疾患領域（全{sortedDomains.length}領域）</label>
+            <select id="gl-domain" class="gl-select">
+              <option value="all">すべての疾患領域 ({totalCount})</option>
+              {
+                sortedDomains.map(([domain, count]) => (
+                  <option value={domain}>
+                    {domain} ({count})
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div class="gl-field">
+            <label for="gl-intervention">介入カテゴリ</label>
+            <select id="gl-intervention" class="gl-select">
+              <option value="all">すべての介入カテゴリ ({totalCount})</option>
+              {
+                sortedInterventions.map(([group, count]) => (
+                  <option value={group}>
+                    {group} ({count})
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div class="gl-field">
+            <label for="gl-grading-family">採用評価体系</label>
+            <select id="gl-grading-family" class="gl-select">
+              <option value="all">すべての評価体系 ({totalCount})</option>
+              {
+                sortedGradingFamilies.map(([family, count]) => (
+                  <option value={family}>
+                    {family} ({count})
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div class="gl-field">
+            <label for="gl-sort">並び順</label>
+            <select id="gl-sort" class="gl-select">
+              <option value="tier_ev">推奨ティア順 → エビデンス高い順</option>
+              <option value="ev_tier">エビデンス高い順 → 推奨ティア順</option>
+              <option value="year_desc">発行・改訂年 新しい順</option>
+              <option value="domain">疾患領域順</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Status & View Mode Tabs -->
+      <div class="gl-toolbar">
+        <div class="gl-result-meta">
+          <span class="gl-result-count" id="gl-result-count" aria-live="polite">
+            全 {totalCount} 件中 {totalCount} 件を表示
+          </span>
+          <div class="gl-active-chips" id="gl-active-chips"></div>
+          <button type="button" id="gl-reset-all" class="gl-btn gl-btn-ghost" hidden>
+            条件をすべて解除
+          </button>
+        </div>
+
+        <div class="gl-view-tabs" role="tablist" aria-label="表示形式の切り替え">
+          <button type="button" class="gl-view-tab is-active" data-view="by_tier" role="tab" aria-selected="true">
+            グレード基準で分類
+          </button>
+          <button type="button" class="gl-view-tab" data-view="by_domain" role="tab" aria-selected="false">
+            疾患領域別に分類
+          </button>
+          <button type="button" class="gl-view-tab" data-view="table" role="tab" aria-selected="false">
+            比較テーブル一覧
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Guideline Results -->
+      <div id="gl-content"></div>
+
+      <!-- Academic Notice -->
+      <aside class="gl-disclaimer-box" aria-label="利用上の注意とデータ更新について">
+        <strong>一次文献・臨床適用上の注意：</strong>
+        本一覧は各学会・国際機関が公開する公式診療ガイドラインの一次情報をもとに独自の構造化要約として整理しています。個別症例への適用にあたっては、必ず原典ガイドラインの全文・禁忌・リスク層別化基準および主治医の判断を最優先してください（詳細は<a href="/policy">編集方針・免責事項</a>を参照）。データの追記・改訂は <code>src/data/rehab-guidelines.json</code> を更新するだけで自動反映されます。
+      </aside>
+    </div>
+
+    <!-- Detail Modal -->
+    <div
+      id="gl-modal-backdrop"
+      class="gl-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gl-modal-title"
+      hidden
+    >
+      <div class="gl-modal">
+        <div class="gl-modal-head">
+          <div>
+            <div class="gl-card-badges" id="gl-modal-badges"></div>
+            <h2 id="gl-modal-title" class="gl-modal-title"></h2>
+          </div>
+          <button type="button" id="gl-modal-close" class="gl-modal-close" aria-label="閉じる">
+            &times;
+          </button>
+        </div>
+        <div id="gl-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script id="gl-payload" type="application/json" set:html={serializedPayload}></script>
+
+  <script>
+    import type {
+      RehabGuidelineItem,
+      TierMeta,
+      EvidenceMeta,
+      UnifiedTierId,
+      UnifiedEvidenceId,
+    } from '../data/rehab-guidelines';
+
+    interface GuidelinePayload {
+      items: RehabGuidelineItem[];
+      tiers: TierMeta[];
+      evidences: EvidenceMeta[];
+      domainOrder: string[];
+    }
+
+    type ViewMode = 'by_tier' | 'by_domain' | 'table';
+    type SortMode = 'tier_ev' | 'ev_tier' | 'year_desc' | 'domain';
+    type OtFilter = 'all' | 'general' | 'ot';
+
+    const payloadEl = document.getElementById('gl-payload');
+    if (payloadEl?.textContent) {
+      const payload: GuidelinePayload = JSON.parse(payloadEl.textContent);
+      const DATA = payload.items;
+      const TIERS = payload.tiers;
+      const EVIDENCES = payload.evidences;
+      const DOMAIN_ORDER = payload.domainOrder;
+
+      const TIER_ORDER: Record<UnifiedTierId, number> = { T1: 1, T2: 2, T3: 3, T4: 4 };
+      const EV_ORDER: Record<UnifiedEvidenceId, number> = {
+        High: 1,
+        Moderate: 2,
+        Low: 3,
+        VeryLow_or_Expert: 4,
+        Not_Specified: 5,
+      };
+      const TIER_MAP = Object.fromEntries(TIERS.map((t) => [t.id, t])) as Record<
+        UnifiedTierId,
+        TierMeta
+      >;
+      const EV_MAP = Object.fromEntries(EVIDENCES.map((e) => [e.id, e])) as Record<
+        UnifiedEvidenceId,
+        EvidenceMeta
+      >;
+
+      const state = {
+        search: '',
+        ot: 'all' as OtFilter,
+        region: 'all' as 'all' | '国内' | '海外',
+        domain: 'all',
+        intervention: 'all',
+        gradingFamily: 'all',
+        tier: 'all' as 'all' | UnifiedTierId,
+        evidence: 'all' as 'all' | UnifiedEvidenceId,
+        sort: 'tier_ev' as SortMode,
+        view: 'by_tier' as ViewMode,
+        collapsedGroups: new Set<string>(),
+      };
+
+      const matrixEl = document.getElementById('gl-matrix') as HTMLTableElement;
+      const searchEl = document.getElementById('gl-search') as HTMLInputElement;
+      const searchClearEl = document.getElementById('gl-search-clear') as HTMLButtonElement;
+      const domainEl = document.getElementById('gl-domain') as HTMLSelectElement;
+      const interventionEl = document.getElementById('gl-intervention') as HTMLSelectElement;
+      const gradingFamilyEl = document.getElementById('gl-grading-family') as HTMLSelectElement;
+      const sortEl = document.getElementById('gl-sort') as HTMLSelectElement;
+      const resultCountEl = document.getElementById('gl-result-count') as HTMLElement;
+      const activeChipsEl = document.getElementById('gl-active-chips') as HTMLElement;
+      const resetAllEl = document.getElementById('gl-reset-all') as HTMLButtonElement;
+      const contentEl = document.getElementById('gl-content') as HTMLElement;
+      const methodBtnEl = document.getElementById('gl-toggle-method') as HTMLButtonElement;
+      const methodPanelEl = document.getElementById('gl-method-panel') as HTMLElement;
+      const exportCsvEl = document.getElementById('gl-export-csv') as HTMLButtonElement;
+      const modalBackdropEl = document.getElementById('gl-modal-backdrop') as HTMLElement;
+      const modalBadgesEl = document.getElementById('gl-modal-badges') as HTMLElement;
+      const modalTitleEl = document.getElementById('gl-modal-title') as HTMLElement;
+      const modalBodyEl = document.getElementById('gl-modal-body') as HTMLElement;
+      const modalCloseEl = document.getElementById('gl-modal-close') as HTMLButtonElement;
+
+      const otButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-filter-ot]')
+      );
+      const regionButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-filter-region]')
+      );
+      const viewTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view]'));
+
+      // Precompute NFKC-normalized searchable strings for fast client search
+      const searchIndex = new Map<string, string>(
+        DATA.map((item) => [
+          item.id,
+          [
+            item.domain,
+            item.disease,
+            item.country_or_org,
+            item.guideline_name,
+            String(item.year),
+            item.grading_system,
+            item.grading_family,
+            item.intervention_category,
+            item.intervention_group,
+            item.recommendation_title,
+            item.recommendation_summary,
+            item.original_grade,
+            item.original_evidence,
+            item.clinical_notes,
+          ]
+            .join(' ')
+            .normalize('NFKC')
+            .toLowerCase(),
+        ])
+      );
+
+      function esc(str: string | number | null | undefined): string {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function readUrlParams(): void {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) {
+          state.search = q;
+          searchEl.value = q;
+        }
+        const ot = params.get('ot');
+        if (ot === 'general' || ot === 'ot') state.ot = ot;
+        const region = params.get('region');
+        if (region === '国内' || region === '海外') state.region = region;
+        const domain = params.get('domain');
+        if (domain && Array.from(domainEl.options).some((o) => o.value === domain)) {
+          state.domain = domain;
+          domainEl.value = domain;
+        }
+        const tier = params.get('tier');
+        if (tier === 'T1' || tier === 'T2' || tier === 'T3' || tier === 'T4') {
+          state.tier = tier;
+        }
+        const ev = params.get('ev');
+        if (
+          ev === 'High' ||
+          ev === 'Moderate' ||
+          ev === 'Low' ||
+          ev === 'VeryLow_or_Expert' ||
+          ev === 'Not_Specified'
+        ) {
+          state.evidence = ev;
+        }
+        const view = params.get('view');
+        if (view === 'by_tier' || view === 'by_domain' || view === 'table') {
+          state.view = view;
+        }
+        syncControlStates();
+      }
+
+      function syncUrlParams(): void {
+        const url = new URL(window.location.href);
+        const setOrDel = (k: string, v: string, def = 'all') => {
+          if (!v || v === def) url.searchParams.delete(k);
+          else url.searchParams.set(k, v);
+        };
+        setOrDel('q', state.search.trim(), '');
+        setOrDel('ot', state.ot);
+        setOrDel('region', state.region);
+        setOrDel('domain', state.domain);
+        setOrDel('tier', state.tier);
+        setOrDel('ev', state.evidence);
+        setOrDel('view', state.view, 'by_tier');
+        const next = url.pathname + (url.search ? url.search : '') + url.hash;
+        window.history.replaceState(null, '', next);
+      }
+
+      function syncControlStates(): void {
+        otButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.filterOt === state.ot));
+        regionButtons.forEach((b) =>
+          b.classList.toggle('is-active', b.dataset.filterRegion === state.region)
+        );
+        viewTabs.forEach((b) => {
+          const active = b.dataset.view === state.view;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      function matchesBaseFilters(item: RehabGuidelineItem): boolean {
+        if (state.ot === 'ot' && !item.is_ot_specific) return false;
+        if (state.ot === 'general' && item.is_ot_specific) return false;
+        if (state.region !== 'all' && item.region !== state.region) return false;
+        if (state.domain !== 'all' && item.domain !== state.domain) return false;
+        if (state.intervention !== 'all' && item.intervention_group !== state.intervention) {
+          return false;
+        }
+        if (state.gradingFamily !== 'all' && item.grading_family !== state.gradingFamily) {
+          return false;
+        }
+        const raw = state.search.trim().normalize('NFKC').toLowerCase();
+        if (raw) {
+          const hay = searchIndex.get(item.id) ?? '';
+          const terms = raw.split(/\s+/).filter(Boolean);
+          for (const t of terms) {
+            if (!hay.includes(t)) return false;
+          }
+        }
+        return true;
+      }
+
+      function getFilteredItems(): { base: RehabGuidelineItem[]; filtered: RehabGuidelineItem[] } {
+        const base = DATA.filter(matchesBaseFilters);
+        const filtered = base.filter((item) => {
+          if (state.tier !== 'all' && item.unified_tier !== state.tier) return false;
+          if (state.evidence !== 'all' && item.unified_evidence !== state.evidence) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (state.sort === 'ev_tier') {
+            return (
+              EV_ORDER[a.unified_evidence] - EV_ORDER[b.unified_evidence] ||
+              TIER_ORDER[a.unified_tier] - TIER_ORDER[b.unified_tier] ||
+              b.year - a.year
+            );
+          }
+          if (state.sort === 'year_desc') {
+            return b.year - a.year || TIER_ORDER[a.unified_tier] - TIER_ORDER[b.unified_tier];
+          }
+          if (state.sort === 'domain') {
+            return (
+              DOMAIN_ORDER.indexOf(a.domain) - DOMAIN_ORDER.indexOf(b.domain) ||
+              TIER_ORDER[a.unified_tier] - TIER_ORDER[b.unified_tier] ||
+              EV_ORDER[a.unified_evidence] - EV_ORDER[b.unified_evidence]
+            );
+          }
+          return (
+            TIER_ORDER[a.unified_tier] - TIER_ORDER[b.unified_tier] ||
+            EV_ORDER[a.unified_evidence] - EV_ORDER[b.unified_evidence] ||
+            b.year - a.year
+          );
+        });
+
+        return { base, filtered };
+      }
+
+      function renderMatrix(baseItems: RehabGuidelineItem[]): void {
+        const counts: Record<UnifiedTierId, Record<UnifiedEvidenceId, number>> = {
+          T1: { High: 0, Moderate: 0, Low: 0, VeryLow_or_Expert: 0, Not_Specified: 0 },
+          T2: { High: 0, Moderate: 0, Low: 0, VeryLow_or_Expert: 0, Not_Specified: 0 },
+          T3: { High: 0, Moderate: 0, Low: 0, VeryLow_or_Expert: 0, Not_Specified: 0 },
+          T4: { High: 0, Moderate: 0, Low: 0, VeryLow_or_Expert: 0, Not_Specified: 0 },
+        };
+        let maxCell = 1;
+        for (const it of baseItems) {
+          counts[it.unified_tier][it.unified_evidence] += 1;
+          if (counts[it.unified_tier][it.unified_evidence] > maxCell) {
+            maxCell = counts[it.unified_tier][it.unified_evidence];
+          }
+        }
+
+        const totalBase = baseItems.length || 1;
+        let html = `<thead><tr>
+          <th style="text-align:left;">統一推奨ティア ＼ 統一エビデンス</th>
+          ${EVIDENCES.map(
+            (e) => `
+            <th class="gl-col-btn ${state.evidence === e.id && state.tier === 'all' ? 'is-active' : ''}" data-matrix-ev="${e.id}" title="エビデンス「${esc(e.label)}」で絞り込み">
+              ${esc(e.label)}
+            </th>`
+          ).join('')}
+          <th>合計</th>
+        </tr></thead><tbody>`;
+
+        for (const t of TIERS) {
+          const rowTotal = EVIDENCES.reduce((sum, e) => sum + counts[t.id][e.id], 0);
+          const rowActive = state.tier === t.id && state.evidence === 'all';
+          html += `<tr>
+            <th class="gl-row-head ${rowActive ? 'is-active' : ''}" data-matrix-tier="${t.id}" title="${esc(t.title)}で絞り込み">
+              <div class="gl-row-title">
+                <span class="gl-badge gl-tier-${t.id}">${t.short}</span>
+                <span>${esc(t.title)}</span>
+              </div>
+              <span class="gl-row-sub">${esc(t.sub)}</span>
+            </th>`;
+
+          for (const e of EVIDENCES) {
+            const c = counts[t.id][e.id];
+            const isActive = state.tier === t.id && state.evidence === e.id;
+            if (c === 0) {
+              html += `<td class="gl-cell is-zero"><span class="gl-cell-count">&mdash;</span></td>`;
+            } else {
+              const alpha = (0.09 + 0.24 * (c / maxCell)).toFixed(2);
+              const pct = Math.round((c / totalBase) * 100);
+              html += `<td class="gl-cell ${isActive ? 'is-active' : ''}"
+                data-matrix-tier="${t.id}" data-matrix-ev="${e.id}"
+                style="background:rgba(${t.heatRgb},${alpha});color:${t.color};"
+                title="${esc(t.short)} × ${esc(e.label)}（${c}件）で絞り込み">
+                <span class="gl-cell-count">${c}</span>
+                <span class="gl-cell-pct">${pct}%</span>
+              </td>`;
+            }
+          }
+          html += `<td class="gl-total-cell">${rowTotal}</td></tr>`;
+        }
+
+        const colTotals = EVIDENCES.map((e) =>
+          TIERS.reduce((sum, t) => sum + counts[t.id][e.id], 0)
+        );
+        html += `<tr>
+          <th style="text-align:right;color:var(--text-muted);">列合計</th>
+          ${colTotals.map((v) => `<td class="gl-total-cell">${v}</td>`).join('')}
+          <td class="gl-total-cell" style="background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-border);">${baseItems.length}</td>
+        </tr></tbody>`;
+
+        matrixEl.innerHTML = html;
+      }
+
+      function renderChips(filteredCount: number): void {
+        resultCountEl.innerHTML = `全 <strong>${DATA.length}</strong> 件中 <strong>${filteredCount}</strong> 件を表示`;
+        searchClearEl.hidden = state.search.trim().length === 0;
+
+        const chips: Array<{ key: string; label: string }> = [];
+        if (state.tier !== 'all') chips.push({ key: 'tier', label: `推奨ティア: ${state.tier}` });
+        if (state.evidence !== 'all') {
+          chips.push({ key: 'evidence', label: `エビデンス: ${EV_MAP[state.evidence].label}` });
+        }
+        if (state.ot === 'ot') chips.push({ key: 'ot', label: '作業療法 (OT) のみ' });
+        if (state.ot === 'general') chips.push({ key: 'ot', label: 'リハビリ全般のみ' });
+        if (state.region !== 'all') chips.push({ key: 'region', label: `地域: ${state.region}` });
+        if (state.domain !== 'all') chips.push({ key: 'domain', label: `領域: ${state.domain}` });
+        if (state.intervention !== 'all') {
+          chips.push({ key: 'intervention', label: `介入: ${state.intervention}` });
+        }
+        if (state.gradingFamily !== 'all') {
+          chips.push({ key: 'gradingFamily', label: `体系: ${state.gradingFamily}` });
+        }
+        if (state.search.trim()) {
+          chips.push({ key: 'search', label: `検索: "${state.search.trim()}"` });
+        }
+
+        activeChipsEl.innerHTML = chips
+          .map(
+            (ch) =>
+              `<span class="gl-chip">${esc(ch.label)}<button type="button" data-clear="${ch.key}" aria-label="${esc(ch.label)}を解除">&times;</button></span>`
+          )
+          .join('');
+        resetAllEl.hidden = chips.length === 0;
+      }
+
+      function cardHTML(it: RehabGuidelineItem): string {
+        const ev = EV_MAP[it.unified_evidence];
+        return `
+          <article class="gl-card" data-open-id="${esc(it.id)}" tabindex="0" role="button" aria-label="${esc(it.recommendation_title)}の詳細を表示">
+            <div class="gl-card-badges">
+              <span class="gl-badge gl-tier-${it.unified_tier}">${it.unified_tier}</span>
+              <span class="gl-badge gl-badge-ev">根拠：${esc(ev.short)}</span>
+              ${it.is_ot_specific ? '<span class="gl-badge gl-badge-ot">OT特化・中核</span>' : ''}
+              <span class="gl-badge gl-badge-region">${esc(it.region)} · ${it.year}</span>
+              <span class="gl-badge gl-badge-domain">${esc(it.domain)}</span>
+            </div>
+            <h3 class="gl-card-title">${esc(it.recommendation_title)}</h3>
+            <p class="gl-card-summary">${esc(it.recommendation_summary)}</p>
+            <div class="gl-orig-box">
+              <span class="gl-orig-k">原典グレード</span>
+              <span class="gl-orig-v">${esc(it.original_grade)}</span>
+              <span class="gl-orig-k">原典根拠</span>
+              <span class="gl-orig-v">${esc(it.original_evidence)}</span>
+            </div>
+            <div class="gl-card-footer">
+              <span class="gl-card-gl" title="${esc(it.guideline_name)}">${esc(it.country_or_org)}｜${esc(it.guideline_name)}</span>
+              <span class="gl-card-more">詳細 &rarr;</span>
+            </div>
+          </article>`;
+      }
+
+      function renderTierBar(items: RehabGuidelineItem[]): string {
+        const total = items.length || 1;
+        const segs = TIERS.map((t) => {
+          const c = items.filter((x) => x.unified_tier === t.id).length;
+          if (!c) return '';
+          return `<span style="width:${(c / total) * 100}%;background:${t.color};" title="${t.short}: ${c}件"></span>`;
+        }).join('');
+        return `<span class="gl-tier-bar" aria-hidden="true">${segs}</span>`;
+      }
+
+      function renderContent(items: RehabGuidelineItem[]): void {
+        if (!items.length) {
+          contentEl.innerHTML = `
+            <div class="empty-state">
+              <h3>条件に一致するガイドライン推奨が見つかりませんでした</h3>
+              <p>検索キーワードやマトリクスの選択条件を緩和してお試しください。</p>
+              <button type="button" class="gl-btn gl-btn-primary" id="gl-empty-reset">条件をすべて解除</button>
+            </div>`;
+          document.getElementById('gl-empty-reset')?.addEventListener('click', resetAllFilters);
+          return;
+        }
+
+        if (state.view === 'by_tier') {
+          let html = '';
+          for (const t of TIERS) {
+            const groupItems = items.filter((x) => x.unified_tier === t.id);
+            if (!groupItems.length) continue;
+            const gKey = `tier_${t.id}`;
+            const collapsed = state.collapsedGroups.has(gKey);
+            html += `
+              <section class="gl-group">
+                <div class="gl-group-header" data-toggle-group="${gKey}" style="border-left:4px solid ${t.color};">
+                  <div class="gl-group-header-left">
+                    <span class="gl-badge gl-tier-${t.id}" style="font-size:0.82rem;padding:4px 10px;">${t.short}</span>
+                    <div>
+                      <h2 class="gl-group-title">${esc(t.title)}（${esc(t.sub)}）</h2>
+                      <p class="gl-group-sub">${esc(t.description)}</p>
+                    </div>
+                  </div>
+                  <div class="gl-group-right">
+                    <span class="gl-group-count">${groupItems.length}件</span>
+                    <span style="font-size:0.76rem;color:var(--text-muted);">${collapsed ? '&#9660; 開く' : '&#9650; 閉じる'}</span>
+                  </div>
+                </div>
+                ${collapsed ? '' : `<div class="gl-card-grid">${groupItems.map(cardHTML).join('')}</div>`}
+              </section>`;
+          }
+          contentEl.innerHTML = html;
+          return;
+        }
+
+        if (state.view === 'by_domain') {
+          const grouped: Record<string, RehabGuidelineItem[]> = {};
+          for (const it of items) {
+            (grouped[it.domain] = grouped[it.domain] || []).push(it);
+          }
+          const domains = Object.keys(grouped).sort(
+            (a, b) => DOMAIN_ORDER.indexOf(a) - DOMAIN_ORDER.indexOf(b)
+          );
+          let html = '';
+          for (const dom of domains) {
+            const groupItems = grouped[dom];
+            const gKey = `dom_${dom}`;
+            const collapsed = state.collapsedGroups.has(gKey);
+            const otCnt = groupItems.filter((x) => x.is_ot_specific).length;
+            html += `
+              <section class="gl-group">
+                <div class="gl-group-header" data-toggle-group="${esc(gKey)}">
+                  <div class="gl-group-header-left">
+                    <div>
+                      <h2 class="gl-group-title">${esc(dom)}</h2>
+                      <p class="gl-group-sub">
+                        T1: ${groupItems.filter((x) => x.unified_tier === 'T1').length} /
+                        T2: ${groupItems.filter((x) => x.unified_tier === 'T2').length} /
+                        T3: ${groupItems.filter((x) => x.unified_tier === 'T3').length} /
+                        T4: ${groupItems.filter((x) => x.unified_tier === 'T4').length}${otCnt ? `（うちOT関連 ${otCnt}件）` : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="gl-group-right">
+                    ${renderTierBar(groupItems)}
+                    <span class="gl-group-count">${groupItems.length}件</span>
+                    <span style="font-size:0.76rem;color:var(--text-muted);">${collapsed ? '&#9660; 開く' : '&#9650; 閉じる'}</span>
+                  </div>
+                </div>
+                ${collapsed ? '' : `<div class="gl-card-grid">${groupItems.map(cardHTML).join('')}</div>`}
+              </section>`;
+          }
+          contentEl.innerHTML = html;
+          return;
+        }
+
+        contentEl.innerHTML = `
+          <div class="gl-table-card">
+            <table class="gl-data-table">
+              <thead>
+                <tr>
+                  <th>統一分類</th>
+                  <th>領域・疾患</th>
+                  <th>推奨タイトル・介入</th>
+                  <th>原典グレード / エビデンス</th>
+                  <th>ガイドライン・発行機関（年）</th>
+                  <th>種別</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items
+                  .map(
+                    (it) => `
+                  <tr data-open-id="${esc(it.id)}">
+                    <td style="white-space:nowrap;">
+                      <span class="gl-badge gl-tier-${it.unified_tier}">${it.unified_tier}</span><br />
+                      <span style="font-size:0.73rem;color:var(--text-muted);">${esc(EV_MAP[it.unified_evidence].label)}</span>
+                    </td>
+                    <td>
+                      <strong style="display:block;">${esc(it.domain)}</strong>
+                      <span style="color:var(--text-secondary);">${esc(it.disease)}</span>
+                    </td>
+                    <td style="max-width:320px;">
+                      <strong style="display:block;margin-bottom:2px;">${esc(it.recommendation_title)}</strong>
+                      <span style="font-size:0.73rem;color:var(--text-muted);">${esc(it.intervention_category)}</span>
+                    </td>
+                    <td style="max-width:210px;">
+                      <div style="font-weight:700;">${esc(it.original_grade)}</div>
+                      <div style="font-size:0.73rem;color:var(--text-secondary);margin-top:2px;">${esc(it.original_evidence)}</div>
+                    </td>
+                    <td style="max-width:230px;">
+                      <div style="font-weight:600;">${esc(it.guideline_name)}</div>
+                      <div style="font-size:0.73rem;color:var(--text-muted);margin-top:2px;">${esc(it.country_or_org)}（${it.year}・${esc(it.region)}）</div>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      ${it.is_ot_specific ? '<span class="gl-badge gl-badge-ot">OT特化</span>' : '<span class="gl-badge gl-badge-ev">リハ全般</span>'}
+                    </td>
+                  </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function openModal(id: string): void {
+        const it = DATA.find((x) => x.id === id);
+        if (!it) return;
+        const t = TIER_MAP[it.unified_tier];
+        const e = EV_MAP[it.unified_evidence];
+
+        modalBadgesEl.innerHTML = `
+          <span class="gl-badge gl-tier-${it.unified_tier}">${t.short}：${esc(t.title)}</span>
+          <span class="gl-badge gl-badge-ev">統一エビデンス：${esc(e.label)}</span>
+          ${it.is_ot_specific ? '<span class="gl-badge gl-badge-ot">作業療法 (OT) 特化・中核</span>' : '<span class="gl-badge gl-badge-ev">リハビリテーション全般</span>'}
+          <span class="gl-badge gl-badge-region">${esc(it.region)} · ${it.year}年</span>`;
+
+        modalTitleEl.textContent = it.recommendation_title;
+        modalBodyEl.innerHTML = `
+          <p class="gl-modal-summary">${esc(it.recommendation_summary)}</p>
+          <dl class="gl-kv-grid">
+            <div class="gl-kv-item">
+              <dt>原典の推奨グレード</dt>
+              <dd>${esc(it.original_grade)}</dd>
+            </div>
+            <div class="gl-kv-item">
+              <dt>原典のエビデンスレベル</dt>
+              <dd>${esc(it.original_evidence)}</dd>
+            </div>
+            <div class="gl-kv-item">
+              <dt>採用評価体系</dt>
+              <dd>${esc(it.grading_system)}<br /><span style="font-size:0.74rem;color:var(--text-muted);font-weight:500;">（分類群：${esc(it.grading_family)}）</span></dd>
+            </div>
+            <div class="gl-kv-item">
+              <dt>疾患領域・対象疾患・介入</dt>
+              <dd>${esc(it.domain)} ／ ${esc(it.disease)}<br /><span style="font-size:0.74rem;color:var(--text-muted);font-weight:500;">${esc(it.intervention_category)}</span></dd>
+            </div>
+          </dl>
+          <div class="gl-modal-section">
+            <div class="gl-modal-label">臨床適用上の注意点・補足</div>
+            <p style="margin:0;font-size:0.86rem;line-height:1.7;color:var(--text-secondary);">${esc(it.clinical_notes)}</p>
+          </div>
+          <div class="gl-modal-section">
+            <div class="gl-modal-label">出典ガイドライン</div>
+            <p style="margin:0 0 12px;font-size:0.88rem;font-weight:700;color:var(--text-primary);">
+              ${esc(it.guideline_name)}（${it.year}）<br />
+              <span style="font-weight:500;color:var(--text-secondary);">${esc(it.country_or_org)}</span>
+            </p>
+            ${
+              it.source_url
+                ? `<a href="${esc(it.source_url)}" target="_blank" rel="noopener noreferrer" class="gl-btn gl-btn-primary">一次ソース・公式ページを開く &#8599;</a>`
+                : ''
+            }
+          </div>`;
+
+        modalBackdropEl.hidden = false;
+        modalCloseEl.focus();
+      }
+
+      function closeModal(): void {
+        modalBackdropEl.hidden = true;
+      }
+
+      function exportCSV(): void {
+        const { filtered } = getFilteredItems();
+        const headers = [
+          'ID',
+          '統一ティア',
+          '統一エビデンス',
+          '疾患領域',
+          '疾患',
+          '地域',
+          '発行機関',
+          'ガイドライン名',
+          '年',
+          '評価体系群',
+          '原典評価体系',
+          '介入カテゴリ',
+          'OT特化',
+          '推奨タイトル',
+          '推奨要約',
+          '原典グレード',
+          '原典エビデンス',
+          '臨床注意点',
+          '出典URL',
+        ];
+        const q = (v: string | number | boolean | null | undefined) =>
+          `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = [headers.map(q).join(',')];
+        for (const it of filtered) {
+          rows.push(
+            [
+              it.id,
+              it.unified_tier,
+              it.unified_evidence,
+              it.domain,
+              it.disease,
+              it.region,
+              it.country_or_org,
+              it.guideline_name,
+              it.year,
+              it.grading_family,
+              it.grading_system,
+              it.intervention_category,
+              it.is_ot_specific ? 'OT特化・中核' : 'リハ全般',
+              it.recommendation_title,
+              it.recommendation_summary,
+              it.original_grade,
+              it.original_evidence,
+              it.clinical_notes,
+              it.source_url,
+            ]
+              .map(q)
+              .join(',')
+          );
+        }
+        const blob = new Blob(['\uFEFF' + rows.join('\r\n')], {
+          type: 'text/csv;charset=utf-8;',
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rehab_guidelines_${filtered.length}items.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function resetAllFilters(): void {
+        state.search = '';
+        state.ot = 'all';
+        state.region = 'all';
+        state.domain = 'all';
+        state.intervention = 'all';
+        state.gradingFamily = 'all';
+        state.tier = 'all';
+        state.evidence = 'all';
+        searchEl.value = '';
+        domainEl.value = 'all';
+        interventionEl.value = 'all';
+        gradingFamilyEl.value = 'all';
+        syncControlStates();
+        render();
+      }
+
+      function render(): void {
+        const { base, filtered } = getFilteredItems();
+        renderMatrix(base);
+        renderChips(filtered.length);
+        renderContent(filtered);
+        syncUrlParams();
+      }
+
+      // Bindings
+      searchEl.addEventListener('input', () => {
+        state.search = searchEl.value;
+        render();
+      });
+      searchClearEl.addEventListener('click', () => {
+        state.search = '';
+        searchEl.value = '';
+        searchEl.focus();
+        render();
+      });
+      domainEl.addEventListener('change', () => {
+        state.domain = domainEl.value;
+        render();
+      });
+      interventionEl.addEventListener('change', () => {
+        state.intervention = interventionEl.value;
+        render();
+      });
+      gradingFamilyEl.addEventListener('change', () => {
+        state.gradingFamily = gradingFamilyEl.value;
+        render();
+      });
+      sortEl.addEventListener('change', () => {
+        state.sort = sortEl.value as SortMode;
+        render();
+      });
+
+      otButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ot = (btn.dataset.filterOt as OtFilter) ?? 'all';
+          syncControlStates();
+          render();
+        });
+      });
+
+      regionButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.region = (btn.dataset.filterRegion as 'all' | '国内' | '海外') ?? 'all';
+          syncControlStates();
+          render();
+        });
+      });
+
+      viewTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.view = (tab.dataset.view as ViewMode) ?? 'by_tier';
+          syncControlStates();
+          render();
+        });
+      });
+
+      matrixEl.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const cell = target.closest<HTMLElement>('td.gl-cell:not(.is-zero)');
+        if (cell) {
+          const t = cell.dataset.matrixTier as UnifiedTierId;
+          const ev = cell.dataset.matrixEv as UnifiedEvidenceId;
+          if (state.tier === t && state.evidence === ev) {
+            state.tier = 'all';
+            state.evidence = 'all';
+          } else {
+            state.tier = t;
+            state.evidence = ev;
+          }
+          render();
+          return;
+        }
+        const rowHead = target.closest<HTMLElement>('th.gl-row-head');
+        if (rowHead) {
+          const t = rowHead.dataset.matrixTier as UnifiedTierId;
+          if (state.tier === t && state.evidence === 'all') {
+            state.tier = 'all';
+          } else {
+            state.tier = t;
+            state.evidence = 'all';
+          }
+          render();
+          return;
+        }
+        const colHead = target.closest<HTMLElement>('th.gl-col-btn');
+        if (colHead) {
+          const ev = colHead.dataset.matrixEv as UnifiedEvidenceId;
+          if (state.evidence === ev && state.tier === 'all') {
+            state.evidence = 'all';
+          } else {
+            state.evidence = ev;
+            state.tier = 'all';
+          }
+          render();
+        }
+      });
+
+      activeChipsEl.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-clear]');
+        if (!btn) return;
+        const key = btn.dataset.clear;
+        if (key === 'search') {
+          state.search = '';
+          searchEl.value = '';
+        } else if (key === 'ot') {
+          state.ot = 'all';
+          syncControlStates();
+        } else if (key === 'region') {
+          state.region = 'all';
+          syncControlStates();
+        } else if (key === 'domain') {
+          state.domain = 'all';
+          domainEl.value = 'all';
+        } else if (key === 'intervention') {
+          state.intervention = 'all';
+          interventionEl.value = 'all';
+        } else if (key === 'gradingFamily') {
+          state.gradingFamily = 'all';
+          gradingFamilyEl.value = 'all';
+        } else if (key === 'tier') {
+          state.tier = 'all';
+        } else if (key === 'evidence') {
+          state.evidence = 'all';
+        }
+        render();
+      });
+
+      resetAllEl.addEventListener('click', resetAllFilters);
+
+      contentEl.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const toggle = target.closest<HTMLElement>('[data-toggle-group]');
+        if (toggle?.dataset.toggleGroup) {
+          const k = toggle.dataset.toggleGroup;
+          if (state.collapsedGroups.has(k)) state.collapsedGroups.delete(k);
+          else state.collapsedGroups.add(k);
+          render();
+          return;
+        }
+        const card = target.closest<HTMLElement>('[data-open-id]');
+        if (card?.dataset.openId) openModal(card.dataset.openId);
+      });
+
+      contentEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = (e.target as HTMLElement).closest<HTMLElement>('[data-open-id]');
+          if (card?.dataset.openId) {
+            e.preventDefault();
+            openModal(card.dataset.openId);
+          }
+        }
+      });
+
+      methodBtnEl.addEventListener('click', () => {
+        const nextOpen = methodPanelEl.hidden;
+        methodPanelEl.hidden = !nextOpen;
+        methodBtnEl.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+
+      exportCsvEl.addEventListener('click', exportCSV);
+      modalCloseEl.addEventListener('click', closeModal);
+      modalBackdropEl.addEventListener('click', (e) => {
+        if (e.target === modalBackdropEl) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalBackdropEl.hidden) closeModal();
+      });
+
+      readUrlParams();
+      render();
+    }
+  </script>
+</BaseLayout>
