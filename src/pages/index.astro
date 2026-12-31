@@ -2,6 +2,14 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../config/site';
+import { REHAB_GUIDELINES } from '../data/rehab-guidelines';
+
+const glTotalCount = REHAB_GUIDELINES.length;
+const glUniqueGuidelines = new Set(
+  REHAB_GUIDELINES.map((d) => `${d.country_or_org}||${d.guideline_name}||${d.year}`)
+).size;
+const glUniqueDomains = new Set(REHAB_GUIDELINES.map((d) => d.domain)).size;
+const glOtCount = REHAB_GUIDELINES.filter((d) => d.is_ot_specific).length;
 
 const allArticles = (await getCollection('articles')).sort((a, b) =>
   b.data.updatedAt.localeCompare(a.data.updatedAt)
@@ -112,10 +120,6 @@ const trackMetaMap = {
         <p class="hero-description">{SITE_CONFIG.description}</p>
         <div class="hero-policy-strip">
           <span>{SITE_CONFIG.editorialNote}</span>
-          <a href="/guidelines" class="hero-policy-link">
-            全疾患リハビリガイドライン分類を見る
-            <span aria-hidden="true">&rarr;</span>
-          </a>
           <a href="/policy" class="hero-policy-link">
             編集方針・免責事項を読む
             <span aria-hidden="true">&rarr;</span>
@@ -127,6 +131,22 @@ const trackMetaMap = {
 
   <section class="catalog-section" aria-label="記事検索と一覧">
     <div class="container">
+      <a href="/guidelines" class="guideline-callout">
+        <div class="guideline-callout-body">
+          <div class="guideline-callout-eyebrow">
+            <span class="hub-badge">独立リファレンス</span>
+            <span>全{glUniqueDomains}臨床領域 · 国内外{glUniqueGuidelines}ガイドライン · {glTotalCount}推奨（うちOT関連{glOtCount}件）</span>
+          </div>
+          <h2 class="guideline-callout-title">全疾患リハビリテーション・作業療法ガイドライン分類データベース</h2>
+          <p class="guideline-callout-desc">
+            脳血管・神経・老年・循環器・呼吸器・ICU・運動器・がん・腎/代謝・小児・精神・慢性疼痛・OT固有のガイドラインを、統一推奨ティア（T1–T4）× 5段階エビデンスのマトリクスで横断分類・検索できます。
+          </p>
+        </div>
+        <span class="guideline-callout-cta">
+          ガイドライン分類を開く <span aria-hidden="true">&rarr;</span>
+        </span>
+      </a>
+
       <div
         class="track-switcher"
         id="track-switcher"
